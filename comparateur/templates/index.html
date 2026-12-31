@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparateur — meilleur rapport qualité/prix</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Comparateur</h1>
+  <p class="sous">Une recherche, toutes les boutiques, classées par rapport qualité/prix.</p>
+  <form id="f">
+    <input id="q" name="q" placeholder="Ex. écouteurs bluetooth, robe d'été, perceuse sans fil…" autofocus required minlength="2">
+    <select id="marche" title="Marché">
+      <option value="fr">France (€)</option>
+      <option value="cn">Chine (¥)</option>
+    </select>
+    <select id="tri">
+      <option value="score">Meilleur rapport qualité/prix</option>
+      <option value="prix">Moins cher</option>
+      <option value="note">Mieux noté</option>
+    </select>
+    <button>Rechercher</button>
+  </form>
+</header>
+<main>
+  <div id="etat"></div>
+  <section id="choix"></section>
+  <section id="liste"></section>
+  <details id="inactives" hidden><summary>Boutiques pas encore branchées</summary><ul></ul></details>
+</main>
+<template id="carte">
+  <article class="carte">
+    <div class="img"></div>
+    <div class="corps">
+      <div class="haut"><span class="boutique"></span><span class="score"></span></div>
+      <a class="titre" target="_blank" rel="noopener"></a>
+      <div class="prix"></div>
+      <ul class="raisons"></ul>
+      <ul class="alertes"></ul>
+    </div>
+  </article>
+</template>
+<script src="/static/app.js"></script>
+<script src="/static/compagnon.js"></script>
+</body>
+</html>

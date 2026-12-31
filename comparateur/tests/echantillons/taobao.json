@@ -1,0 +1,117 @@
+{
+  "tbk_dg_material_optional_upgrade_response": {
+    "result_list": {
+      "map_data": [
+        {
+          "item_id": "6Ve2Xb9kaVtJ7Lw0nPq8-701234567890",
+          "item_basic_info": {
+            "title": "小米蓝牙耳机 Redmi Buds 5 主动降噪 无线耳机",
+            "short_title": "Redmi Buds 5 降噪耳机",
+            "pict_url": "//img.alicdn.com/bao/uploaded/i4/1714128138/O1CN01exemple.jpg",
+            "white_image": "https://img.alicdn.com/imgextra/i2/O1CN01blanc.png",
+            "level_one_category_id": 50008090,
+            "level_one_category_name": "3C数码配件",
+            "category_id": 50005050,
+            "category_name": "蓝牙耳机",
+            "seller_id": 1714128138,
+            "user_type": 1,
+            "shop_title": "小米官方旗舰店",
+            "volume": 12000,
+            "tk_total_sales": "3500",
+            "brand_name": "Xiaomi/小米",
+            "provcity": "北京",
+            "sub_title": "官方正品 顺丰包邮"
+          },
+          "price_promotion_info": {
+            "reserve_price": "249.00",
+            "zk_final_price": "199.00",
+            "final_promotion_price": "179.00",
+            "final_promotion_path_list": {
+              "final_promotion_path_map_data": [
+                {
+                  "promotion_title": "单品券",
+                  "promotion_desc": "满199元减20元",
+                  "promotion_fee": "20",
+                  "promotion_start_time": "1735660800000",
+                  "promotion_end_time": "1738339199000",
+                  "promotion_id": "c8a1f2e3d4b5"
+                }
+              ]
+            },
+            "promotion_tag_list": {
+              "promotion_tag_map_data": [
+                {"tag_name": "官方补贴"},
+                {"tag_name": "包邮"}
+              ]
+            }
+          },
+          "publish_info": {
+            "income_rate": "5.00",
+            "click_url": "//s.click.taobao.com/t?e=m%3D2%26s%3Dexemple1",
+            "coupon_share_url": "//s.click.taobao.com/t?e=m%3D2%26s%3Dexemple1coupon",
+            "commission_type": "COMMON",
+            "income_info": {
+              "commission_rate": "5.00",
+              "commission_amount": "8.95"
+            }
+          },
+          "tmall_rank_info": {
+            "tmall_rank_text": "蓝牙耳机热销榜第3名",
+            "tmall_rank_url": "https://pages.tmall.com/rank/exemple"
+          },
+          "scope_info": {"superior_brand": "1"},
+          "match_score": "0.92",
+          "commi_score": "0.61"
+        },
+        {
+          "item_id": "Ak3Rz0pQ1xYb2Lm9-689012345678",
+          "item_basic_info": {
+            "title": "TWS无线蓝牙耳机 运动入耳式 超长续航",
+            "pict_url": "https://img.alicdn.com/bao/uploaded/i1/O1CN01exemple2.jpg",
+            "user_type": 0,
+            "shop_title": "数码好物小店",
+            "volume": 860,
+            "provcity": "广东 深圳",
+            "category_name": "蓝牙耳机"
+          },
+          "price_promotion_info": {
+            "reserve_price": "39.90",
+            "zk_final_price": "29.90"
+          },
+          "publish_info": {
+            "click_url": "https://s.click.taobao.com/t?e=m%3D2%26s%3Dexemple2"
+          }
+        },
+        {
+          "item_id": "Zz9Yy8Xx7-600000000000",
+          "item_basic_info": {
+            "title": "无价格的商品（应被忽略）",
+            "user_type": 0
+          },
+          "price_promotion_info": {},
+          "publish_info": {}
+        },
+        {
+          "item_id": "Qw5Er6Ty7-612345678901",
+          "item_basic_info": {
+            "title": "  蓝牙耳机 挂耳式  ",
+            "user_type": "1",
+            "volume": "1.2万"
+          },
+          "price_promotion_info": {
+            "zk_final_price": "89.00",
+            "final_promotion_path_list": {
+              "final_promotion_path_map_data": [
+                {"promotion_title": "店铺券", "promotion_fee": "10"},
+                {"promotion_title": "官方立减", "promotion_fee": "5"}
+              ]
+            }
+          },
+          "publish_info": {}
+        }
+      ]
+    },
+    "total_results": 4521,
+    "request_id": "16k2exemple9az"
+  }
+}

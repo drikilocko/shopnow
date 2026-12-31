@@ -1,0 +1,128 @@
+{
+  "search_metadata": {
+    "id": "search_7gXk2mQ9LpR4",
+    "status": "Success",
+    "created_at": "2026-12-30T10:12:03Z",
+    "request_time_taken": 1.92,
+    "parsing_time_taken": 0.04,
+    "total_time_taken": 1.96,
+    "request_url": "https://www.alibaba.com/trade/search?SearchText=wireless+earbuds",
+    "html_url": "https://www.searchapi.io/api/v1/searches/search_7gXk2mQ9LpR4.html",
+    "json_url": "https://www.searchapi.io/api/v1/searches/search_7gXk2mQ9LpR4"
+  },
+  "search_parameters": {
+    "engine": "alibaba_search",
+    "q": "wireless earbuds",
+    "language": "en",
+    "currency": "USD",
+    "num": 20
+  },
+  "organic_results": [
+    {
+      "position": 1,
+      "product_id": "1601234567890",
+      "title": "TWS Wireless Earbuds Bluetooth 5.3 ENC Noise Cancelling Earphones",
+      "link": "https://www.alibaba.com/product-detail/TWS-Wireless-Earbuds-Bluetooth-5-3_1601234567890.html",
+      "price": "$3.20 - $4.50",
+      "extracted_price_min": 3.2,
+      "extracted_price_max": 4.5,
+      "price_tiers": [
+        {"min_quantity": 10, "max_quantity": 499, "price": "$4.50", "extracted_price": 4.5},
+        {"min_quantity": 500, "max_quantity": 1999, "price": "$3.80", "extracted_price": 3.8},
+        {"min_quantity": 2000, "price": "$3.20", "extracted_price": 3.2}
+      ],
+      "minimum_order": "10 pieces",
+      "extracted_minimum_order": 10,
+      "unit": "pieces",
+      "category": "Earphones & Headphones",
+      "category_id": "100005284",
+      "thumbnail": "https://s.alicdn.com/@sc04/kf/Hab12cd34ef5678.jpg_300x300.jpg",
+      "images": ["https://s.alicdn.com/@sc04/kf/Hab12cd34ef5678.jpg"],
+      "has_video": true,
+      "certifications": ["CE", "FCC", "ROHS"],
+      "is_sponsored": false,
+      "supplier": {
+        "name": "Shenzhen Soundwave Technology Co., Ltd.",
+        "id": "soundwave-tech",
+        "link": "https://soundwave-tech.en.alibaba.com",
+        "country": "China",
+        "country_code": "CN",
+        "years_on_platform": 8,
+        "is_gold_supplier": true,
+        "is_verified": true,
+        "is_verified_pro": false,
+        "has_trade_assurance": true,
+        "response_rate": "98.5%",
+        "response_time": "≤3h",
+        "rating": 4.7,
+        "reviews": 312,
+        "ratings": {"product": 4.8, "service": 4.6, "shipping": 4.7},
+        "audits": ["ISO 9001", "BSCI"]
+      }
+    },
+    {
+      "position": 2,
+      "product_id": "1600987654321",
+      "title": "Ready to Ship Mini Wireless Earbuds Sport Earphone",
+      "link": "https://www.alibaba.com/product-detail/Ready-to-Ship-Mini-Wireless_1600987654321.html",
+      "price": "$5.99",
+      "extracted_price_min": 5.99,
+      "extracted_price_max": 5.99,
+      "minimum_order": "2 pieces",
+      "extracted_minimum_order": 2,
+      "unit": "pieces",
+      "thumbnail": "https://s.alicdn.com/@sc04/kf/H11aa22bb33cc.png_300x300.png",
+      "is_sponsored": true,
+      "supplier": {
+        "name": "Guangzhou Hiya Electronics Firm",
+        "country_code": "CN",
+        "years_on_platform": 1,
+        "is_gold_supplier": false,
+        "is_verified": false,
+        "response_rate": "71.0%",
+        "response_time": "≤24h",
+        "rating": 0,
+        "reviews": 0
+      }
+    },
+    {
+      "position": 3,
+      "product_id": "1601111222333",
+      "title": "OEM Custom Logo Earbuds Wireless Headphones Bulk",
+      "link": "//www.alibaba.com/product-detail/OEM-Custom-Logo-Earbuds_1601111222333.html",
+      "price": "$1.85 - $2.40",
+      "extracted_price_min": 1.85,
+      "extracted_price_max": 2.4,
+      "minimum_order": "1000 pieces",
+      "extracted_minimum_order": 1000,
+      "unit": "pieces",
+      "thumbnail": "//s.alicdn.com/@sc04/kf/H99zz88yy77.jpg_300x300.jpg",
+      "supplier": {
+        "name": "Dongguan Verified Pro Audio Co., Ltd.",
+        "country_code": "CN",
+        "years_on_platform": 12,
+        "is_gold_supplier": true,
+        "is_verified": true,
+        "is_verified_pro": true,
+        "has_trade_assurance": true,
+        "response_rate": "100.0%",
+        "response_time": "≤1h",
+        "rating": 4.9,
+        "reviews": 1048,
+        "ratings": {"product": 4.9, "service": 4.9, "shipping": 4.8}
+      }
+    },
+    {
+      "position": 4,
+      "product_id": "1601444555666",
+      "title": "Earbuds without price (negotiable)",
+      "link": "https://www.alibaba.com/product-detail/Earbuds_1601444555666.html",
+      "minimum_order": "100 pieces",
+      "supplier": {"name": "Some Trading Co."}
+    }
+  ],
+  "pagination": {
+    "current": 1,
+    "next": "https://www.searchapi.io/api/v1/search?engine=alibaba_search&q=wireless+earbuds&page=2"
+  }
+}

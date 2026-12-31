@@ -1,0 +1,56 @@
+{
+  "offers": [
+    {
+      "offerId": "7701b65469b409bcba9272e6be514c6d",
+      "title": "Casque Bluetooth Sony WH-CH720N Noir",
+      "description": "Casque sans fil à réduction de bruit",
+      "country": "fr",
+      "price": 79.99,
+      "priceWithoutRebate": 129.99,
+      "rebatePercentage": 38,
+      "deliveryCost": 0,
+      "totalPrice": 79.99,
+      "currency": "EUR",
+      "availabilityStatus": "in_stock",
+      "timeToDeliver": "2 à 3 jours",
+      "condition": "new",
+      "images": [
+        {"url": "https://r.kelkoo.com/resize.php?country=fr&merchantId=100&width=200", "zoomUrl": "https://r.kelkoo.com/resize.php?country=fr&merchantId=100&width=800"}
+      ],
+      "goUrl": "https://fr-go.kelkoogroup.net/sitesearchGo?.ts=1767052800000&offerId=7701b65469b409bcba9272e6be514c6d&searchId=abc",
+      "offerUrl": {"landingUrl": "https://www.cdiscount.com/high-tech/casque-sony-wh-ch720n/f-1065-son.html"},
+      "merchant": {"id": 100, "name": "Cdiscount", "logoUrl": "https://r.kelkoo.com/logo/100.png", "websiteId": 2001},
+      "brand": {"id": 5, "name": "Sony"},
+      "category": {"id": 100020213, "name": "Casques audio"},
+      "code": {"ean": "4548736142268", "sku": "SONYWHCH720N", "mpn": "WHCH720NB.CE7"}
+    },
+    {
+      "offerId": "a1b2c3",
+      "title": "Casque Sony WH-CH720N",
+      "price": 84.9,
+      "deliveryCost": 4.99,
+      "currency": "€",
+      "availabilityStatus": "check_site",
+      "images": [{"url": "https://images.fnac-static.com/sony.jpg"}],
+      "goUrl": "https://fr-go.kelkoogroup.net/sitesearchGo?offerId=a1b2c3",
+      "offerUrl": {"landingUrl": "https://www.fnac.com/a123/Sony-WH-CH720N"},
+      "merchant": {"id": 200, "name": "Fnac", "websiteId": 2002},
+      "brand": {"name": "Sony"},
+      "code": {}
+    },
+    {
+      "offerId": "rupture1",
+      "title": "Casque Sony épuisé",
+      "price": 70,
+      "currency": "EUR",
+      "availabilityStatus": "out_of_stock",
+      "goUrl": "https://fr-go.kelkoogroup.net/sitesearchGo?offerId=rupture1",
+      "merchant": {"id": 300, "name": "Boutique X"}
+    },
+    {
+      "offerId": "sansprix",
+      "title": "Offre sans prix",
+      "goUrl": "https://fr-go.kelkoogroup.net/sitesearchGo?offerId=sansprix"
+    }
+  ]
+}

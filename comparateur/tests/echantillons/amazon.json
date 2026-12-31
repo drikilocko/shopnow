@@ -1,0 +1,115 @@
+{
+  "searchResult": {
+    "totalResultCount": 4213,
+    "searchURL": "https://www.amazon.fr/s?k=ecouteurs+bluetooth&rh=p_n_availability%3A-1&tag=exemple-21&linkCode=osi",
+    "items": [
+      {
+        "asin": "B0CHXK4Q1T",
+        "detailPageURL": "https://www.amazon.fr/dp/B0CHXK4Q1T?tag=exemple-21&linkCode=osi&th=1&psc=1",
+        "images": {
+          "primary": {
+            "large": {"url": "https://m.media-amazon.com/images/I/51vUQv3DDBL._SL500_.jpg", "height": 500, "width": 500},
+            "medium": {"url": "https://m.media-amazon.com/images/I/51vUQv3DDBL._SL160_.jpg", "height": 160, "width": 160}
+          }
+        },
+        "itemInfo": {
+          "title": {"displayValue": "Soundcore by Anker P20i Écouteurs Bluetooth sans Fil, Basses Puissantes, Autonomie 30 h", "label": "Title", "locale": "fr_FR"},
+          "byLineInfo": {
+            "brand": {"displayValue": "Soundcore", "label": "Brand", "locale": "fr_FR"},
+            "manufacturer": {"displayValue": "Anker", "label": "Manufacturer", "locale": "fr_FR"}
+          }
+        },
+        "browseNodeInfo": {
+          "websiteSalesRank": {"salesRank": 37, "contextFreeName": "High-Tech", "displayName": "High-Tech"}
+        },
+        "offersV2": {
+          "listings": [
+            {
+              "availability": {"maxOrderQuantity": 30, "message": "En stock", "minOrderQuantity": 1, "type": "IN_STOCK"},
+              "condition": {"value": "New", "subCondition": "New"},
+              "isBuyBoxWinner": true,
+              "merchantInfo": {"id": "A1X6FK5RDHNB96", "name": "Amazon"},
+              "price": {
+                "money": {"amount": 19.99, "currency": "EUR", "displayAmount": "19,99 €"},
+                "savingBasis": {
+                  "money": {"amount": 29.99, "currency": "EUR", "displayAmount": "29,99 €"},
+                  "savingBasisType": "WAS_PRICE",
+                  "savingBasisTypeLabel": "Prix conseillé"
+                },
+                "savings": {"money": {"amount": 10.0, "currency": "EUR", "displayAmount": "10,00 €"}, "percentage": 33}
+              },
+              "violatesMAP": false
+            }
+          ]
+        }
+      },
+      {
+        "asin": "B09XS7JWHH",
+        "detailPageURL": "https://www.amazon.fr/dp/B09XS7JWHH?tag=exemple-21&linkCode=osi&th=1&psc=1",
+        "images": {
+          "primary": {
+            "medium": {"url": "https://m.media-amazon.com/images/I/41hRPq1NPGL._SL160_.jpg", "height": 160, "width": 160}
+          }
+        },
+        "itemInfo": {
+          "title": {"displayValue": "Sony WH-1000XM5 Casque sans Fil à Réduction de Bruit", "label": "Title", "locale": "fr_FR"}
+        },
+        "offersV2": {
+          "listings": [
+            {
+              "availability": {"minOrderQuantity": 1, "type": "IN_STOCK"},
+              "condition": {"value": "Used", "subCondition": "VeryGood"},
+              "isBuyBoxWinner": false,
+              "merchantInfo": {"id": "A2OCCASION", "name": "Occasions Pro"},
+              "price": {"money": {"amount": 219.0, "currency": "EUR", "displayAmount": "219,00 €"}}
+            },
+            {
+              "availability": {"minOrderQuantity": 1, "type": "IN_STOCK"},
+              "condition": {"value": "New"},
+              "dealDetails": {"accessType": "ALL", "badge": "Offre à durée limitée", "endTime": "2027-01-02T23:59:00Z", "percentClaimed": "41", "startTime": "2026-12-28T00:00:00Z"},
+              "isBuyBoxWinner": true,
+              "merchantInfo": {"id": "A1X6FK5RDHNB96", "name": "Amazon"},
+              "price": {
+                "money": {"amount": 279.0, "currency": "EUR", "displayAmount": "279,00 €"},
+                "savingBasis": {"money": {"amount": 419.0, "currency": "EUR", "displayAmount": "419,00 €"}, "savingBasisType": "LIST_PRICE", "savingBasisTypeLabel": "Prix de référence"},
+                "savings": {"money": {"amount": 140.0, "currency": "EUR", "displayAmount": "140,00 €"}, "percentage": 33}
+              },
+              "type": "LIGHTNING_DEAL"
+            }
+          ]
+        }
+      },
+      {
+        "asin": "B0D1LOT10X",
+        "detailPageURL": "https://www.amazon.fr/dp/B0D1LOT10X?tag=exemple-21&linkCode=osi&th=1&psc=1",
+        "itemInfo": {
+          "title": {"displayValue": "Lot de 10 écouteurs filaires jack 3,5 mm", "label": "Title", "locale": "fr_FR"}
+        },
+        "offersV2": {
+          "listings": [
+            {
+              "availability": {"minOrderQuantity": 2, "type": "IN_STOCK"},
+              "merchantInfo": {"name": "ShenzhenAudio FR"},
+              "price": {"money": {"displayAmount": "12,49 €"}}
+            }
+          ]
+        }
+      },
+      {
+        "asin": "B0CHXK4Q1T",
+        "detailPageURL": "https://www.amazon.fr/dp/B0CHXK4Q1T?tag=exemple-21",
+        "itemInfo": {"title": {"displayValue": "Doublon (même ASIN)"}},
+        "offersV2": {"listings": [{"isBuyBoxWinner": true, "price": {"money": {"amount": 18.0, "currency": "EUR"}}}]}
+      },
+      {
+        "asin": "B07INDISPO",
+        "detailPageURL": "https://www.amazon.fr/dp/B07INDISPO?tag=exemple-21",
+        "itemInfo": {"title": {"displayValue": "Écouteurs sans offre disponible"}}
+      },
+      {
+        "asin": "B07SANSTIT",
+        "offersV2": {"listings": [{"price": {"money": {"amount": 9.99, "currency": "EUR"}}}]}
+      }
+    ]
+  }
+}

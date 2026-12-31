@@ -1,0 +1,62 @@
+{
+  "productHeader": {"totalHits": 3},
+  "products": [
+    {
+      "name": "Aspirateur robot Xiaomi S10",
+      "productImage": {"url": "https://www.cdiscount.com/pdt2/0/1/2/1/700x700/xia123/rw/aspirateur-robot.jpg"},
+      "language": "fr",
+      "description": "Aspirateur robot laveur",
+      "brand": "Xiaomi",
+      "identifiers": {"sku": "XIA123", "ean": "6934177789123"},
+      "fields": [{"name": "ManufacturerID", "value": "BHR5988EU"}],
+      "offers": [
+        {
+          "feedId": 8976,
+          "productUrl": "https://pdt.tradedoubler.com/click?a(3216549)p(270504)prod(519de2b6e4b00d36c4c7e7c0)ttid(5)url(https%3A%2F%2Fwww.cdiscount.com%2Fmaison%2Faspirateur%2Fxia123.html)",
+          "priceHistory": [
+            {"price": {"value": "249.99", "currency": "EUR"}, "date": 1766000000000},
+            {"price": {"value": "229.99", "currency": "EUR"}, "date": 1767000000000}
+          ],
+          "modified": 1767000000000,
+          "availability": "In Stock",
+          "deliveryTime": "48h",
+          "condition": "New",
+          "shippingCost": "Gratuit",
+          "sourceProductId": "XIA123frfr",
+          "programName": "Cdiscount FR",
+          "id": "519de2b6e4b00d36c4c7e7c0"
+        },
+        {
+          "feedId": 9000,
+          "productUrl": "https://clk.tradedoubler.com/click?p=1&a=2&url=https%3A%2F%2Fwww.exemple-boutique.fr%2Fxia",
+          "priceHistory": [{"price": {"value": "239.00", "currency": "EUR"}, "date": 1767000000000}],
+          "availability": "Out of stock",
+          "programName": "Exemple Boutique",
+          "id": "off2"
+        }
+      ],
+      "categories": [{"name": "Électroménager"}]
+    },
+    {
+      "name": "Aspirateur balai sans fil",
+      "productImage": {"url": "https://media.boulanger.com/balai.jpg"},
+      "identifiers": {"sku": "BAL9"},
+      "offers": [
+        {
+          "feedId": 9100,
+          "productUrl": "https://clk.tradedoubler.com/click?p=5&a=6&url=https%3A%2F%2Fwww.boulanger.com%2Fref%2F9",
+          "sourceProductUrl": "https://www.boulanger.com/ref/9",
+          "priceHistory": [{"price": {"value": "149,90", "currency": "EUR"}, "date": 1767000000000}],
+          "availability": "in stock",
+          "shippingCost": "5.90",
+          "programName": "Boulanger",
+          "id": "bal9"
+        }
+      ]
+    },
+    {
+      "name": "Produit sans offre exploitable",
+      "offers": [{"feedId": 1, "programName": "X"}]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "href": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=ecouteurs+bluetooth&limit=4&offset=0",
+  "total": 48213,
+  "next": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=ecouteurs+bluetooth&limit=4&offset=4",
+  "limit": 4,
+  "offset": 0,
+  "itemSummaries": [
+    {
+      "itemId": "v1|204512345678|0",
+      "title": "Écouteurs Bluetooth 5.3 sans fil réduction de bruit étui de charge",
+      "leafCategoryIds": ["112529"],
+      "categories": [{"categoryId": "112529", "categoryName": "Casques, écouteurs"}],
+      "image": {"imageUrl": "https://i.ebayimg.com/images/g/AbCdEfGhIjKlMnOp/s-l225.jpg"},
+      "price": {"value": "24.99", "currency": "EUR"},
+      "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C204512345678%7C0",
+      "seller": {"username": "audio_store_fr", "feedbackPercentage": "99.2", "feedbackScore": 15873, "sellerAccountType": "BUSINESS"},
+      "marketingPrice": {
+        "originalPrice": {"value": "39.99", "currency": "EUR"},
+        "discountPercentage": "38",
+        "discountAmount": {"value": "15.00", "currency": "EUR"},
+        "priceTreatment": "LIST_PRICE"
+      },
+      "condition": "Neuf",
+      "conditionId": "1000",
+      "thumbnailImages": [{"imageUrl": "https://i.ebayimg.com/images/g/AbCdEfGhIjKlMnOp/s-l1600.jpg"}],
+      "shippingOptions": [
+        {
+          "shippingCostType": "FIXED",
+          "shippingCost": {"value": "0.00", "currency": "EUR"},
+          "minEstimatedDeliveryDate": "2027-01-02T08:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-04T08:00:00.000Z"
+        }
+      ],
+      "buyingOptions": ["FIXED_PRICE"],
+      "itemWebUrl": "https://www.ebay.fr/itm/204512345678",
+      "itemLocation": {"postalCode": "75***", "country": "FR"},
+      "adultOnly": false,
+      "legacyItemId": "204512345678",
+      "availableCoupons": false,
+      "itemOriginDate": "2026-11-12T10:21:33.000Z",
+      "itemCreationDate": "2026-11-12T10:21:33.000Z",
+      "topRatedBuyingExperience": true,
+      "priorityListing": false,
+      "listingMarketplaceId": "EBAY_FR"
+    },
+    {
+      "itemId": "v1|395501234567|0",
+      "title": "Apple AirPods Pro 2e génération boîtier MagSafe USB-C",
+      "leafCategoryIds": ["80077"],
+      "image": {"imageUrl": "https://i.ebayimg.com/images/g/ZyXwVuTsRqPoNmLk/s-l225.jpg"},
+      "price": {"value": "159.00", "currency": "EUR"},
+      "seller": {"username": "techreprise", "feedbackPercentage": "97.8", "feedbackScore": 2310},
+      "condition": "Occasion",
+      "conditionId": "3000",
+      "shippingOptions": [
+        {
+          "shippingCostType": "FIXED",
+          "shippingCost": {"value": "4.90", "currency": "EUR"},
+          "maxEstimatedDeliveryDate": "2027-01-06T08:00:00.000Z"
+        }
+      ],
+      "buyingOptions": ["FIXED_PRICE", "BEST_OFFER"],
+      "itemWebUrl": "https://www.ebay.fr/itm/395501234567",
+      "itemAffiliateWebUrl": "https://www.ebay.fr/itm/395501234567?mkevt=1&mkcid=1&mkrid=709-53476-19255-0&campid=5330000000&toolid=10049",
+      "itemLocation": {"country": "FR"},
+      "topRatedBuyingExperience": false,
+      "listingMarketplaceId": "EBAY_FR"
+    },
+    {
+      "itemId": "v1|285598765432|0",
+      "title": "Sony WF-1000XM4 écouteurs reconditionnés",
+      "image": {"imageUrl": "https://i.ebayimg.com/images/g/QwErTyUiOpAsDfGh/s-l225.jpg"},
+      "price": {"value": "89.99", "currency": "EUR"},
+      "seller": {"username": "refurb_pro_de", "feedbackPercentage": "100.0", "feedbackScore": 842},
+      "condition": "Reconditionné - Très bon état",
+      "conditionId": "2020",
+      "shippingOptions": [{"shippingCostType": "CALCULATED"}],
+      "buyingOptions": ["FIXED_PRICE"],
+      "itemWebUrl": "https://www.ebay.fr/itm/285598765432",
+      "itemLocation": {"country": "DE"},
+      "listingMarketplaceId": "EBAY_DE"
+    },
+    {
+      "itemId": "v1|116600000001|0",
+      "title": "Lot écouteurs filaires",
+      "price": {"value": "3.50", "currency": "EUR"},
+      "itemWebUrl": "https://www.ebay.fr/itm/116600000001"
+    }
+  ],
+  "warnings": []
+}

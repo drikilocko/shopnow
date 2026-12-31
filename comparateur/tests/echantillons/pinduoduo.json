@@ -1,0 +1,67 @@
+{
+  "goods_search_response": {
+    "list_id": "a1b2c3d4e5f6_list",
+    "search_id": "20261230_search_abc123",
+    "total_count": 4,
+    "request_id": "17354912345678901",
+    "goods_list": [
+      {
+        "goods_sign": "E9_2nK8Lp4jDXEXAMPLE1qz_JQ6WnRm8Vh",
+        "goods_name": "蓝牙耳机 无线降噪 超长续航 适用苹果华为",
+        "goods_desc": "真无线蓝牙耳机",
+        "goods_thumbnail_url": "https://img.pddpic.com/mms-material-img/2026-12-01/thumb1.jpeg",
+        "goods_image_url": "https://img.pddpic.com/mms-material-img/2026-12-01/big1.jpeg",
+        "min_group_price": 3990,
+        "min_normal_price": 5990,
+        "has_coupon": true,
+        "coupon_discount": 500,
+        "coupon_min_order_amount": 3000,
+        "coupon_remain_quantity": 8000,
+        "sales_tip": "10万+",
+        "mall_name": "声科数码旗舰店",
+        "mall_id": 123456789,
+        "merchant_type": 3,
+        "desc_txt": "高",
+        "serv_txt": "高",
+        "lgst_txt": "中",
+        "brand_name": "声科",
+        "category_name": "数码",
+        "opt_name": "耳机",
+        "promotion_rate": 200,
+        "unified_tags": ["品牌", "百亿补贴"]
+      },
+      {
+        "goods_sign": "Y7_aaBbCcEXAMPLE2_ZxYwVu",
+        "goods_name": "不锈钢保温杯 500ml",
+        "goods_thumbnail_url": "https://img.pddpic.com/mms-material-img/2026-11-20/thumb2.jpeg",
+        "min_group_price": 1280,
+        "min_normal_price": 1280,
+        "has_coupon": false,
+        "coupon_discount": 0,
+        "sales_tip": "1.2万+",
+        "mall_name": "居家好物店",
+        "merchant_type": 6,
+        "desc_txt": "中",
+        "serv_txt": "低",
+        "lgst_txt": "中"
+      },
+      {
+        "goods_sign": "Q1_noPriceEXAMPLE3",
+        "goods_name": "无价格商品",
+        "min_group_price": 0,
+        "min_normal_price": null,
+        "sales_tip": "500"
+      },
+      {
+        "goods_sign": "K3_minimalEXAMPLE4",
+        "goods_name": "手机壳 透明防摔",
+        "min_group_price": 990,
+        "min_normal_price": 1500,
+        "has_coupon": true,
+        "coupon_discount": 300,
+        "coupon_min_order_amount": 2000,
+        "sales_tip": "3亿+"
+      }
+    ]
+  }
+}

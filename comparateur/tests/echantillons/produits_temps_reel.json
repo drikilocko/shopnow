@@ -1,0 +1,79 @@
+{
+  "status": "OK",
+  "request_id": "7e695fa1-f892-4e0d-ab76-2239473860fa",
+  "parameters": {
+    "q": "ecouteurs bluetooth",
+    "country": "fr",
+    "language": "fr",
+    "page": 1,
+    "limit": 4,
+    "sort_by": "BEST_MATCH"
+  },
+  "data": {
+    "products": [
+      {
+        "product_id": "catalogid:11576238279930126303,productid:8254807289738658510,gpcid:4555136544950033301,headlineOfferDocid:636232464852499728,pvt:a,pvf:",
+        "product_title": "Soundcore by Anker P20i Écouteurs Bluetooth sans fil",
+        "price": "19,99 €",
+        "original_price": "29,99 €",
+        "product_page_url": "https://www.google.com/search?ibp=oshop&q=soundcore p20i&prds=catalogid:11576238279930126303&gl=fr&hl=fr",
+        "on_sale": true,
+        "discount_percent": "33 % de réduction",
+        "product_photos": [
+          "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:exemple1",
+          "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:exemple1b"
+        ],
+        "store_name": "Amazon.fr",
+        "has_multiple_offers": true,
+        "product_rating": 4.5,
+        "product_num_reviews": 18234,
+        "shipping": "Livraison gratuite"
+      },
+      {
+        "product_id": "catalogid:10246691459788918478,productid:4194925989613023988,gpcid:1937205650781436077,pvt:a,pvf:",
+        "product_title": "Apple AirPods Pro (2e génération) USB-C",
+        "price": "229,00 €",
+        "product_page_url": "https://www.google.com/search?ibp=oshop&q=airpods pro 2&prds=catalogid:10246691459788918478&gl=fr&hl=fr",
+        "on_sale": false,
+        "product_photos": [
+          "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:exemple2"
+        ],
+        "store_name": "Fnac.com",
+        "has_multiple_offers": true,
+        "product_rating": 4.7,
+        "product_num_reviews": 9612,
+        "shipping": "Livraison : 4,99 €"
+      },
+      {
+        "product_id": "catalogid:15554707778408471208,gpcid:6219277726645206819,pvt:hg,pvf:",
+        "product_title": "Écouteurs sans fil TWS Bluetooth 5.3 réduction de bruit",
+        "price": "7,49 €",
+        "product_page_url": "https://www.google.com/search?ibp=oshop&q=tws&prds=catalogid:15554707778408471208&gl=fr&hl=fr",
+        "on_sale": false,
+        "product_photos": [],
+        "store_name": "AliExpress",
+        "has_multiple_offers": null,
+        "product_rating": null,
+        "product_num_reviews": null,
+        "shipping": null
+      },
+      {
+        "product_id": "catalogid:999,pvt:a,pvf:",
+        "product_title": "Annonce sans prix (doit être ignorée)",
+        "price": null,
+        "product_photos": null,
+        "store_name": "Boutique X"
+      }
+    ],
+    "sponsored_products": [],
+    "filters": [
+      {
+        "title": "Marque",
+        "multivalue": true,
+        "values": [
+          {"title": "Apple", "q": "ecouteurs bluetooth apple", "shoprs": "CAEYASoKZXhlbXBsZQ"}
+        ]
+      }
+    ]
+  }
+}

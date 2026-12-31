@@ -1,0 +1,103 @@
+{
+  "aliexpress_affiliate_product_query_response": {
+    "resp_result": {
+      "resp_code": 200,
+      "resp_msg": "Call succeeds",
+      "result": {
+        "current_page_no": 1,
+        "current_record_count": 4,
+        "total_record_count": 12873,
+        "total_page_no": 3219,
+        "products": {
+          "product": [
+            {
+              "app_sale_price": "9.87",
+              "app_sale_price_currency": "USD",
+              "commission_rate": "7.0%",
+              "discount": "62%",
+              "evaluate_rate": "96.5%",
+              "first_level_category_id": 44,
+              "first_level_category_name": "Consumer Electronics",
+              "hot_product_commission_rate": "0.0%",
+              "lastest_volume": 2315,
+              "original_price": "25.99",
+              "original_price_currency": "USD",
+              "platform_product_type": "ALL",
+              "product_detail_url": "https://www.aliexpress.com/item/1005006123456789.html",
+              "product_id": 1005006123456789,
+              "product_main_image_url": "https://ae01.alicdn.com/kf/S1a2b3c4d5e6f.jpg",
+              "product_small_image_urls": {
+                "string": [
+                  "https://ae01.alicdn.com/kf/S1a2b3c4d5e6f.jpg",
+                  "https://ae01.alicdn.com/kf/S7g8h9i0j1k2l.jpg"
+                ]
+              },
+              "product_title": "Ecouteurs sans fil Bluetooth 5.3 TWS reduction de bruit",
+              "product_video_url": "",
+              "promotion_link": "https://s.click.aliexpress.com/e/_DmExemple1",
+              "relevant_market_commission_rate": "7.0%",
+              "sale_price": "9.87",
+              "sale_price_currency": "USD",
+              "second_level_category_id": 63705,
+              "second_level_category_name": "Earphones & Headphones",
+              "shop_id": 1101234567,
+              "shop_name": "SoundTech Official Store",
+              "shop_url": "https://www.aliexpress.com/store/1101234567",
+              "target_app_sale_price": "9.87",
+              "target_app_sale_price_currency": "USD",
+              "target_original_price": "25.99",
+              "target_original_price_currency": "USD",
+              "target_sale_price": "9.87",
+              "target_sale_price_currency": "USD",
+              "tax_rate": "0.0"
+            },
+            {
+              "app_sale_price": "4.12",
+              "app_sale_price_currency": "USD",
+              "commission_rate": "5.0%",
+              "discount": "0%",
+              "evaluate_rate": "88.0%",
+              "first_level_category_id": 44,
+              "first_level_category_name": "Consumer Electronics",
+              "lastest_volume": 87,
+              "original_price": "4.12",
+              "original_price_currency": "USD",
+              "product_detail_url": "https://www.aliexpress.com/item/1005005987654321.html",
+              "product_id": 1005005987654321,
+              "product_main_image_url": "https://ae01.alicdn.com/kf/Hq9w8e7r6t5y.jpg",
+              "product_title": "Mini ecouteurs filaires 3.5mm",
+              "promotion_link": "",
+              "sale_price": "4.12",
+              "sale_price_currency": "USD",
+              "shop_id": 912345678,
+              "shop_url": "https://www.aliexpress.com/store/912345678",
+              "target_original_price": "3.80",
+              "target_original_price_currency": "EUR",
+              "target_sale_price": "3.80",
+              "target_sale_price_currency": "EUR"
+            },
+            {
+              "commission_rate": "8.0%",
+              "discount": "40%",
+              "evaluate_rate": "",
+              "lastest_volume": 0,
+              "original_price": "30.00",
+              "original_price_currency": "USD",
+              "product_detail_url": "https://www.aliexpress.com/item/1005007111222333.html",
+              "product_id": 1005007111222333,
+              "product_title": "Casque gaming RGB avec micro",
+              "sale_price": "18.00",
+              "sale_price_currency": "USD"
+            },
+            {
+              "product_id": 1005000000000000,
+              "product_title": "Annonce sans prix",
+              "evaluate_rate": "100.0%"
+            }
+          ]
+        }
+      }
+    },
+    "request_id": "2101e9d517xxxxxxxxxxxx"
+  }
+}

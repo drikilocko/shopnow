@@ -1,0 +1,9 @@
+# Secrets et données locales : jamais sur GitHub
+.env
+comparateur/.env
+comparateur/flux_urls.txt
+comparateur/donnees/
+__pycache__/
+*.pyc
+*.db
+.venv/

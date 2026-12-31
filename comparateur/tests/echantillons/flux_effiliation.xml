@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<produits>
+  <produit>
+    <id_produit>DEC-8550212</id_produit>
+    <nom_produit>Tente de camping 2 secondes Quechua 3 places</nom_produit>
+    <description><![CDATA[Tente pop-up, montage en 2 secondes]]></description>
+    <prix>89,99</prix>
+    <prix_barre>119,99</prix_barre>
+    <devise>EUR</devise>
+    <frais_de_port>0</frais_de_port>
+    <url_produit>https://track.effiliation.com/servlet/effi.redir?id_compteur=00000000&amp;url=https%3A%2F%2Fwww.decathlon.fr%2Fp%2F8550212</url_produit>
+    <url_image>https://contents.mediadecathlon.com/p8550212.jpg</url_image>
+    <categorie>Sports &gt; Camping &gt; Tentes</categorie>
+    <marque>Quechua</marque>
+    <ean>3608419398765</ean>
+    <disponibilite>en stock</disponibilite>
+    <delai_livraison>3 à 5 jours</delai_livraison>
+    <nom_programme>Decathlon</nom_programme>
+  </produit>
+  <produit>
+    <id_produit>DEC-8601234</id_produit>
+    <nom_produit>Vélo électrique pliant Btwin E-Fold 500</nom_produit>
+    <prix>899,00</prix>
+    <devise>EUR</devise>
+    <frais_de_port>19,99</frais_de_port>
+    <url_produit>https://track.effiliation.com/servlet/effi.redir?id_compteur=00000000&amp;url=https%3A%2F%2Fwww.decathlon.fr%2Fp%2F8601234</url_produit>
+    <url_image>https://contents.mediadecathlon.com/p8601234.jpg</url_image>
+    <categorie>Sports &gt; Vélo</categorie>
+    <marque>Btwin</marque>
+    <disponibilite>rupture de stock</disponibilite>
+    <nom_programme>Decathlon</nom_programme>
+  </produit>
+</produits>

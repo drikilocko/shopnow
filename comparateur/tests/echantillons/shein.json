@@ -1,0 +1,105 @@
+{
+  "search_metadata": {
+    "id": "search_exemple0001",
+    "status": "Success",
+    "created_at": "2026-12-30T10:00:00Z",
+    "request_time_taken": 2.1,
+    "parsing_time_taken": 0.05,
+    "total_time_taken": 2.15,
+    "request_url": "https://us.shein.com/pdsearch/jeans/",
+    "html_url": "https://www.searchapi.io/api/v1/searches/search_exemple0001.html",
+    "json_url": "https://www.searchapi.io/api/v1/searches/search_exemple0001"
+  },
+  "search_parameters": {
+    "engine": "shein_search",
+    "q": "jeans",
+    "shein_domain": "us.shein.com"
+  },
+  "search_information": {
+    "query_displayed": "jeans",
+    "total_results": 15156,
+    "price_min": 0.0,
+    "price_max": 2395.0,
+    "currency": "USD",
+    "currency_symbol": "$"
+  },
+  "filters": {
+    "categories": [{"id": "1740", "name": "Women Jeans"}],
+    "attributes": [{"name": "Color", "subattributes": [{"id": "27_739", "name": "Blue"}]}]
+  },
+  "organic_results": [
+    {
+      "position": 1,
+      "product_id": "566522684",
+      "sku": "sw2403051234567890",
+      "title": "SHEIN EZwear High Waist Wide Leg Jeans",
+      "link": "https://us.shein.com/SHEIN-EZwear-High-Waist-Wide-Leg-Jeans-p-566522684.html",
+      "rating": 4.19,
+      "reviews": 153,
+      "recent_sales": "2.2k+ sold",
+      "extracted_recent_sales": 2200,
+      "price": "$10.99",
+      "extracted_price": 10.99,
+      "price_usd": "$10.99",
+      "extracted_price_usd": 10.99,
+      "original_price": "$23.28",
+      "extracted_original_price": 23.28,
+      "original_price_usd": "$23.28",
+      "extracted_original_price_usd": 23.28,
+      "discount_percentage": 53,
+      "discount_amount": "$12.29",
+      "extracted_discount_amount": 12.29,
+      "category_id": "1740",
+      "bestsellers_rank": {"category": "in Lightweight Women Bottoms", "rank": 9},
+      "store": {"id": "4566000257"},
+      "images": [
+        "https://img.ltwebstatic.com/images3_pi/2024/03/05/exemple1_thumbnail_405x552.jpg",
+        "https://img.ltwebstatic.com/images3_pi/2024/03/05/exemple1b_thumbnail_405x552.jpg"
+      ],
+      "thumbnail": "https://img.ltwebstatic.com/images3_pi/2024/03/05/exemple1_thumbnail_405x552.jpg"
+    },
+    {
+      "position": 2,
+      "product_id": "31204455",
+      "sku": "sm2311201122334455",
+      "title": "Men Slant Pocket Straight Leg Jeans",
+      "link": "https://us.shein.com/Men-Slant-Pocket-Straight-Leg-Jeans-p-31204455.html",
+      "rating": 4.85,
+      "reviews": 5821,
+      "recent_sales": "10k+ sold",
+      "extracted_recent_sales": 10000,
+      "price": "$21.49",
+      "extracted_price": 21.49,
+      "price_usd": "$21.49",
+      "extracted_price_usd": 21.49,
+      "category_id": "1987",
+      "store": {"id": "1000010"},
+      "images": ["https://img.ltwebstatic.com/images3_pi/2023/11/20/exemple2_thumbnail_405x552.jpg"],
+      "thumbnail": "https://img.ltwebstatic.com/images3_pi/2023/11/20/exemple2_thumbnail_405x552.jpg"
+    },
+    {
+      "position": 3,
+      "product_id": "40011223",
+      "title": "Ripped Raw Hem Mom Jeans",
+      "link": "https://us.shein.com/Ripped-Raw-Hem-Mom-Jeans-p-40011223.html",
+      "price": "$15.00",
+      "extracted_price": 15.0,
+      "original_price": "$15.00",
+      "extracted_original_price": 15.0,
+      "images": []
+    },
+    {
+      "position": 4,
+      "product_id": "566522684",
+      "title": "SHEIN EZwear High Waist Wide Leg Jeans",
+      "link": "https://us.shein.com/SHEIN-EZwear-High-Waist-Wide-Leg-Jeans-p-566522684.html",
+      "price": "$10.99",
+      "extracted_price": 10.99
+    },
+    {
+      "position": 5,
+      "product_id": "99999999",
+      "title": "Sold Out Jeans Without Price"
+    }
+  ]
+}

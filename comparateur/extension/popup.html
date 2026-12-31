@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Comparateur — compagnon</title>
+<style>
+  body { font: 13px system-ui, sans-serif; width: 300px; margin: 10px; color: #222; }
+  h1 { font-size: 15px; margin: 0 0 6px; }
+  .etat { padding: 6px 8px; border-radius: 6px; margin-bottom: 8px; background: #eee; }
+  .etat.ok { background: #e3f6e8; } .etat.ko { background: #fde8e8; }
+  fieldset { border: 1px solid #ddd; border-radius: 6px; margin: 0 0 8px; padding: 6px 8px; }
+  legend { font-weight: 600; }
+  label { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+  label small { color: #777; margin-left: auto; }
+  input[type=text] { width: 100%; box-sizing: border-box; padding: 4px; }
+  button { width: 100%; padding: 6px; margin-top: 4px; cursor: pointer; }
+  .note { color: #666; font-size: 11px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<h1>Comparateur — compagnon</h1>
+<div id="etat" class="etat">Connexion au comparateur…</div>
+<fieldset>
+  <legend>Boutiques lues (rien n'est lu tant que c'est décoché)</legend>
+  <div id="boutiques"></div>
+  <label><input type="checkbox" id="exclureSponsorises"> Ignorer les produits sponsorisés</label>
+</fieldset>
+<fieldset>
+  <legend>Association</legend>
+  <input type="text" id="jeton" placeholder="Jeton affiché en bas de la page du comparateur" autocomplete="off" spellcheck="false">
+  <button id="enregistrer">Enregistrer le jeton</button>
+</fieldset>
+<button id="comparer" hidden></button>
+<p class="note">Seuls les produits des pages de recherche et des fiches produit que vous ouvrez sont lus, puis envoyés
+  uniquement au comparateur sur votre ordinateur (127.0.0.1). Jamais : compte, panier, commandes, cookies.</p>
+<script src="parseurs.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

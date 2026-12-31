@@ -1,0 +1,393 @@
+{
+ "_info": "Extraits RÉELS de réponses GET /wp-json/wc/store/v1/products?search=... (2026-12-30), champs non utilisés retirés.",
+ "www.marques-de-france.fr": [
+  {
+   "id": 276416,
+   "name": "Coque iPhone 14 Plus cuir bleu &#8211; PM-073-01 Sans personnalisation",
+   "type": "external",
+   "permalink": "https://www.marques-de-france.fr/produit/coque-iphone-14-plus-cuir-bleu-pm-073-01-embossage-dore-20/",
+   "sku": "110314-FR-7810",
+   "on_sale": false,
+   "prices": {
+    "price": "4700",
+    "regular_price": "4700",
+    "sale_price": "4700",
+    "price_range": null,
+    "currency_code": "EUR",
+    "currency_symbol": "€",
+    "currency_minor_unit": 2,
+    "currency_decimal_separator": ",",
+    "currency_thousand_separator": " ",
+    "currency_prefix": "",
+    "currency_suffix": "€"
+   },
+   "average_rating": "0",
+   "review_count": 0,
+   "images": [
+    {
+     "id": 276417,
+     "src": "https://www.marques-de-france.fr/wp-content/uploads/2026/04/coque-iphone-14-plus-cuir-bleu-pm-073-01.jpg",
+     "thumbnail": "https://www.marques-de-france.fr/wp-content/uploads/2026/04/coque-iphone-14-plus-cuir-bleu-pm-073-01-300x300.jpg",
+     "alt": "La Guêpe - Petite Maroquinerie - Coque iPhone 14 Plus cuir bleu - PM-073-01 Sans personnalisation"
+    }
+   ],
+   "categories": [
+    {
+     "id": 1489,
+     "name": "Coques smartphones",
+     "slug": "coques-smartphones"
+    },
+    {
+     "id": 1267,
+     "name": "Accessoires",
+     "slug": "accessoires"
+    },
+    {
+     "id": 3174,
+     "name": "Mode",
+     "slug": "mode"
+    }
+   ],
+   "is_in_stock": true,
+   "add_to_cart": {
+    "text": "Acheter le produit",
+    "url": "https://www.laruedesartisans.com/fr/pochette-smartphone-apple/7810-coque-iphone-14-plus-cuir-bleu-pm-073-01.html?utm_medium=merchant_center&#038;bt_product_attribute=98392#/166-personnalisation-sans_personnalisation"
+   }
+  },
+  {
+   "id": 276414,
+   "name": "Coque iPhone 14 Plus cuir gold &#8211; PM-073-01 Sans personnalisation",
+   "type": "external",
+   "permalink": "https://www.marques-de-france.fr/produit/coque-iphone-14-plus-cuir-gold-pm-073-01-embossage-dore-20/",
+   "sku": "110314-FR-7811",
+   "on_sale": false,
+   "prices": {
+    "price": "4700",
+    "regular_price": "4700",
+    "sale_price": "4700",
+    "price_range": null,
+    "currency_code": "EUR",
+    "currency_symbol": "€",
+    "currency_minor_unit": 2,
+    "currency_decimal_separator": ",",
+    "currency_thousand_separator": " ",
+    "currency_prefix": "",
+    "currency_suffix": "€"
+   },
+   "average_rating": "0",
+   "review_count": 0,
+   "images": [
+    {
+     "id": 276415,
+     "src": "https://www.marques-de-france.fr/wp-content/uploads/2026/04/coque-iphone-14-plus-cuir-gold-pm-073-01.jpg",
+     "thumbnail": "https://www.marques-de-france.fr/wp-content/uploads/2026/04/coque-iphone-14-plus-cuir-gold-pm-073-01-300x300.jpg",
+     "alt": "La Guêpe - Petite Maroquinerie - Coque iPhone 14 Plus cuir gold - PM-073-01 Sans personnalisation"
+    }
+   ],
+   "categories": [
+    {
+     "id": 1489,
+     "name": "Coques smartphones",
+     "slug": "coques-smartphones"
+    },
+    {
+     "id": 1267,
+     "name": "Accessoires",
+     "slug": "accessoires"
+    },
+    {
+     "id": 3174,
+     "name": "Mode",
+     "slug": "mode"
+    }
+   ],
+   "is_in_stock": true,
+   "add_to_cart": {
+    "text": "Acheter le produit",
+    "url": "https://www.laruedesartisans.com/fr/pochette-smartphone-apple/7811-coque-iphone-14-plus-cuir-gold-pm-073-01.html?utm_medium=merchant_center&#038;bt_product_attribute=98396#/166-personnalisation-sans_personnalisation"
+   }
+  }
+ ],
+ "lafrenchtouch.co": [
+  {
+   "id": 309681,
+   "name": "Sac cordon personnalisé​",
+   "type": "variable",
+   "permalink": "https://lafrenchtouch.co/objet-personnalise/accessoire-personnalise/sac-personnalise/sac-cordon-personnalise/",
+   "sku": "",
+   "on_sale": false,
+   "prices": {
+    "price": "2499",
+    "regular_price": "2499",
+    "sale_price": "2499",
+    "price_range": null,
+    "currency_code": "EUR",
+    "currency_symbol": "€",
+    "currency_minor_unit": 2,
+    "currency_decimal_separator": ",",
+    "currency_thousand_separator": " ",
+    "currency_prefix": "",
+    "currency_suffix": "€"
+   },
+   "average_rating": "5.00",
+   "review_count": 6,
+   "images": [
+    {
+     "id": 309691,
+     "src": "https://lafrenchtouch.co/wp-content/uploads/2025/11/sac-a-dos-cordon-personnalise.jpeg",
+     "thumbnail": "https://lafrenchtouch.co/wp-content/uploads/2025/11/sac-a-dos-cordon-personnalise-600x600.jpeg",
+     "alt": "sac à dos cordon personnalisé"
+    }
+   ],
+   "categories": [
+    {
+     "id": 353,
+     "name": "Sac personnalisé",
+     "slug": "sac-personnalise"
+    }
+   ],
+   "is_in_stock": true,
+   "add_to_cart": {
+    "text": "Personnalisez-moi",
+    "url": "https://lafrenchtouch.co/objet-personnalise/accessoire-personnalise/sac-personnalise/sac-cordon-personnalise/"
+   }
+  },
+  {
+   "id": 309275,
+   "name": "Sac banane personnalisé​",
+   "type": "variable",
+   "permalink": "https://lafrenchtouch.co/objet-personnalise/accessoire-personnalise/sac-personnalise/sac-banane-personnalise/",
+   "sku": "",
+   "on_sale": false,
+   "prices": {
+    "price": "3299",
+    "regular_price": "3299",
+    "sale_price": "3299",
+    "price_range": null,
+    "currency_code": "EUR",
+    "currency_symbol": "€",
+    "currency_minor_unit": 2,
+    "currency_decimal_separator": ",",
+    "currency_thousand_separator": " ",
+    "currency_prefix": "",
+    "currency_suffix": "€"
+   },
+   "average_rating": "0",
+   "review_count": 0,
+   "images": [
+    {
+     "id": 309298,
+     "src": "https://lafrenchtouch.co/wp-content/uploads/2025/11/sac-banane-personnalise​.jpg",
+     "thumbnail": "https://lafrenchtouch.co/wp-content/uploads/2025/11/sac-banane-personnalise​-600x600.jpg",
+     "alt": "sac banane personnalisé​"
+    }
+   ],
+   "categories": [
+    {
+     "id": 353,
+     "name": "Sac personnalisé",
+     "slug": "sac-personnalise"
+    }
+   ],
+   "is_in_stock": true,
+   "add_to_cart": {
+    "text": "Personnalisez-moi",
+    "url": "https://lafrenchtouch.co/objet-personnalise/accessoire-personnalise/sac-personnalise/sac-banane-personnalise/"
+   }
+  }
+ ],
+ "surplushector.fr": [
+  {
+   "id": 65273,
+   "name": "Kit Havresac M1928 + Ceinturon Garand + Brelage + Pochette Médicale + Gourde + Pelle – US WW2",
+   "type": "simple",
+   "permalink": "https://surplushector.fr/kit-havresack-mod-28-ceinturon-garand-us-brelage-m36-medic-pouch-gourde-avec-quart-pelle-u-s-en-t",
+   "sku": "",
+   "on_sale": true,
+   "prices": {
+    "price": "19900",
+    "regular_price": "21200",
+    "sale_price": "19900",
+    "price_range": null,
+    "currency_code": "EUR",
+    "currency_symbol": "€",
+    "currency_minor_unit": 2,
+    "currency_decimal_separator": ".",
+    "currency_thousand_separator": ",",
+    "currency_prefix": "",
+    "currency_suffix": "€"
+   },
+   "average_rating": "0",
+   "review_count": 0,
+   "images": [
+    {
+     "id": 65276,
+     "src": "https://surplushector.fr/wp-content/uploads/2026/05/KIT-–-Havresack-Mod-28-Ceinturon-GARAND-US-Brelage-M36-Medic-Pouch-Gourde-avec-Quart-Pelle-U.S-en-T.png",
+     "thumbnail": "https://surplushector.fr/wp-content/uploads/2026/05/KIT-–-Havresack-Mod-28-Ceinturon-GARAND-US-Brelage-M36-Medic-Pouch-Gourde-avec-Quart-Pelle-U.S-en-T-600x600.png",
+     "alt": "KIT – Havresack Mod 28 + Ceinturon GARAND US + Brelage M36 + Médic Pouch + Gourde avec Quart + Pelle U.S en T"
+    }
+   ],
+   "categories": [
+    {
+     "id": 869,
+     "name": "Ceintures, ceinturons &amp; brelages US WW2",
+     "slug": "ceintures-ceinturons-brelages-us-ww2"
+    },
+    {
+     "id": 740,
+     "name": "Débarquement Normandie 1944 D-Day",
+     "slug": "debarquement-normandie-1944-d-day"
+    },
+    {
+     "id": 116,
+     "name": "Équipements US WW2",
+     "slug": "equipements-americain"
+    },
+    {
+     "id": 820,
+     "name": "KIT US WW2",
+     "slug": "kit-us-ww2"
+    },
+    {
+     "id": 38,
+     "name": "Reproduction Américaine",
+     "slug": "reproduction-americaine"
+    },
+    {
+     "id": 34,
+     "name": "Sélection Reproduction",
+     "slug": "selection-reproduction"
+    },
+    {
+     "id": 875,
+     "name": "Uniforme Rangers US WW2",
+     "slug": "uniforme-rangers-us-ww2"
+    },
+    {
+     "id": 775,
+     "name": "Uniformes Paratrooper Airborne",
+     "slug": "paratrooper-militaria"
+    }
+   ],
+   "is_in_stock": true,
+   "add_to_cart": {
+    "text": "Ajouter au panier",
+    "url": "https://surplushector.fr/kit-havresack-mod-28-ceinturon-garand-us-brelage-m36-medic-pouch-gourde-avec-quart-pelle-u-s-en-t"
+   }
+  },
+  {
+   "id": 71024,
+   "name": "Sac a dos Montagne 70L Cepovett Tecpack  Vert Otan &#8211; DOTATION ARMÉE FRANÇAISE",
+   "type": "variable",
+   "permalink": "https://surplushector.fr/sac-a-dos-montagne-70l-cepovett-tecpack-vert-otan-dotation-armee-francaise",
+   "sku": "",
+   "on_sale": false,
+   "prices": {
+    "price": "10900",
+    "regular_price": "10900",
+    "sale_price": "10900",
+    "price_range": {
+     "min_amount": "10900",
+     "max_amount": "14900"
+    },
+    "currency_code": "EUR",
+    "currency_symbol": "€",
+    "currency_minor_unit": 2,
+    "currency_decimal_separator": ".",
+    "currency_thousand_separator": ",",
+    "currency_prefix": "",
+    "currency_suffix": "€"
+   },
+   "average_rating": "0",
+   "review_count": 0,
+   "images": [
+    {
+     "id": 71025,
+     "src": "https://surplushector.fr/wp-content/uploads/2026/10/Sac-a-dos-Montagne-70L-Cepovett-Tecpack-Vert-Otan.png",
+     "thumbnail": "https://surplushector.fr/wp-content/uploads/2026/10/Sac-a-dos-Montagne-70L-Cepovett-Tecpack-Vert-Otan-600x600.png",
+     "alt": "Sac-a-dos- Montagne-70L- Cepovett-Tecpack- Vert-Otan"
+    }
+   ],
+   "categories": [
+    {
+     "id": 26,
+     "name": "Sac à dos &gt; 60L",
+     "slug": "60l"
+    }
+   ],
+   "is_in_stock": true,
+   "add_to_cart": {
+    "text": "Choix des options",
+    "url": "https://surplushector.fr/sac-a-dos-montagne-70l-cepovett-tecpack-vert-otan-dotation-armee-francaise"
+   }
+  },
+  {
+   "id": 63486,
+   "name": "Duffle Bag US WW2 – Sac Paco Reproduction Premium",
+   "type": "simple",
+   "permalink": "https://surplushector.fr/duffle-bag-us-ww2-sac-paco-reproduction-premium",
+   "sku": "52099",
+   "on_sale": false,
+   "prices": {
+    "price": "3290",
+    "regular_price": "3290",
+    "sale_price": "3290",
+    "price_range": null,
+    "currency_code": "EUR",
+    "currency_symbol": "€",
+    "currency_minor_unit": 2,
+    "currency_decimal_separator": ".",
+    "currency_thousand_separator": ",",
+    "currency_prefix": "",
+    "currency_suffix": "€"
+   },
+   "average_rating": "5.00",
+   "review_count": 1,
+   "images": [
+    {
+     "id": 63499,
+     "src": "https://surplushector.fr/wp-content/uploads/2026/02/sac-paco-us-duffle-bag-ww2.webp",
+     "thumbnail": "https://surplushector.fr/wp-content/uploads/2026/02/sac-paco-us-duffle-bag-ww2-600x600.webp",
+     "alt": "sac paco us ww2"
+    }
+   ],
+   "categories": [
+    {
+     "id": 740,
+     "name": "Débarquement Normandie 1944 D-Day",
+     "slug": "debarquement-normandie-1944-d-day"
+    },
+    {
+     "id": 116,
+     "name": "Équipements US WW2",
+     "slug": "equipements-americain"
+    },
+    {
+     "id": 781,
+     "name": "Militaria US WW2",
+     "slug": "militaria-us-ww2"
+    },
+    {
+     "id": 38,
+     "name": "Reproduction Américaine",
+     "slug": "reproduction-americaine"
+    },
+    {
+     "id": 31,
+     "name": "Reproduction Historique",
+     "slug": "reproduction-historique"
+    },
+    {
+     "id": 871,
+     "name": "Sacs, sacoches &amp; musettes US WW2",
+     "slug": "sacs-sacoches-musettes-us-ww2"
+    }
+   ],
+   "is_in_stock": false,
+   "add_to_cart": {
+    "text": "Lire la suite",
+    "url": "https://surplushector.fr/duffle-bag-us-ww2-sac-paco-reproduction-premium"
+   }
+  }
+ ]
+}

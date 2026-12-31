@@ -1,0 +1,4 @@
+flask>=3.0
+requests>=2.31
+playwright>=1.48   # navigateur local (Amazon.fr, SHEIN, Alibaba) ; puis : python -m playwright install chromium
+Pillow>=10         # optionnel : redimensionnement des images du proxy

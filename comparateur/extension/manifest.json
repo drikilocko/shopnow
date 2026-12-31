@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Comparateur — compagnon",
+  "version": "0.1.0",
+  "description": "Envoie au comparateur local (127.0.0.1:5050) les produits affichés sur les pages de recherche des boutiques que vous activez. Rien d'autre.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": [
+    "http://127.0.0.1:5050/*",
+    "http://localhost:5050/*",
+    "https://www.amazon.fr/*",
+    "https://fr.shein.com/*",
+    "https://www.alibaba.com/*",
+    "https://fr.aliexpress.com/*",
+    "https://www.aliexpress.com/*",
+    "https://www.temu.com/*"
+  ],
+  "background": { "service_worker": "fond.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Comparateur — compagnon" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.amazon.fr/*",
+        "https://fr.shein.com/*",
+        "https://www.alibaba.com/*",
+        "https://fr.aliexpress.com/*",
+        "https://www.aliexpress.com/*",
+        "https://www.temu.com/*"
+      ],
+      "exclude_matches": [
+        "https://www.amazon.fr/gp/cart/*", "https://www.amazon.fr/gp/buy/*", "https://www.amazon.fr/ap/*",
+        "https://www.amazon.fr/gp/your-account/*", "https://www.amazon.fr/your-orders/*", "https://www.amazon.fr/gp/css/*",
+        "https://www.amazon.fr/checkout/*", "https://www.amazon.fr/cart/*", "https://www.amazon.fr/hz/*",
+        "https://fr.shein.com/cart*", "https://fr.shein.com/checkout*", "https://fr.shein.com/user/*",
+        "https://fr.aliexpress.com/p/order/*", "https://fr.aliexpress.com/p/shoppingcart/*",
+        "https://www.aliexpress.com/p/order/*", "https://www.aliexpress.com/p/shoppingcart/*",
+        "https://www.temu.com/*cart.html*", "https://www.temu.com/*bgt_order*", "https://www.temu.com/*bgp_user*",
+        "https://www.temu.com/*login*"
+      ],
+      "js": ["parseurs.js", "contenu.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["http://127.0.0.1:5050/*", "http://localhost:5050/*"],
+      "js": ["pont.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'" }
+}
