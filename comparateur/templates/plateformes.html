@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plateformes françaises — Comparateur</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/plateformes.css">
+</head>
+<body>
+<header>
+  <h1><a href="/" class="retour">Comparateur</a> · Plateformes</h1>
+  <p class="sous">Les sites d'achat les plus utilisés en France : lesquels sont branchés, et comment brancher les autres légalement et gratuitement.</p>
+  <div class="outils">
+    <input id="filtre" type="search" placeholder="Filtrer : nom, catégorie, réseau…">
+    <select id="statut">
+      <option value="">Tous les statuts</option>
+      <option value="connectee">Connectées</option>
+      <option value="partielle">Partielles</option>
+      <option value="a_brancher">À brancher</option>
+      <option value="aucun_acces">Pas d'accès légal</option>
+    </select>
+  </div>
+</header>
+<main>
+  <div id="resume"></div>
+  <p id="maj" class="vide"></p>
+  <section id="plateformes"><p class="vide">Chargement…</p></section>
+</main>
+<script src="/static/plateformes.js"></script>
+</body>
+</html>

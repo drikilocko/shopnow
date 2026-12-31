@@ -328,7 +328,8 @@ def redimensionner(donnees: bytes, ct: str, largeur: int) -> tuple[bytes, str]:
 # --- Cache disque --------------------------------------------------------------------------
 
 def dossier_cache() -> Path:
-    return Path(os.environ.get("IMAGES_CACHE_DIR") or Path(__file__).parent / "donnees" / "images_cache")
+    return Path(os.environ.get("IMAGES_CACHE_DIR") or
+                Path(os.environ.get("COMPARATEUR_DONNEES") or Path(__file__).parent / "donnees") / "images_cache")
 
 
 _verrou = threading.Lock()

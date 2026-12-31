@@ -9,7 +9,8 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 
-CHEMIN = Path(os.environ.get("COMPARATEUR_CACHE_DB", Path(__file__).parent / "donnees" / "cache.db"))
+_DONNEES = Path(os.environ.get("COMPARATEUR_DONNEES") or Path(__file__).parent / "donnees")
+CHEMIN = Path(os.environ.get("COMPARATEUR_CACHE_DB") or _DONNEES / "cache.db")
 DUREE = float(os.environ.get("COMPARATEUR_CACHE_HEURES", "6")) * 3600
 
 
@@ -41,13 +42,14 @@ def _cx():
         cx.close()
 
 
-def lire(source: str, requete: str) -> list | None:
-    if DUREE <= 0:
+def lire(source: str, requete: str, duree_s: float | None = None) -> list | None:
+    duree = DUREE if duree_s is None else duree_s
+    if duree <= 0:
         return None
     with _cx() as cx:
         ligne = cx.execute("SELECT quand, donnees FROM resultats WHERE source=? AND requete=?",
                            (source, requete)).fetchone()
-    if ligne and time.time() - ligne[0] < DUREE:
+    if ligne and time.time() - ligne[0] < duree:
         return json.loads(ligne[1])
     return None
 

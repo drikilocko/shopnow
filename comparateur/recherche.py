@@ -20,6 +20,7 @@ from comparateur import cache, dedoublonnage, devises, score, sources, traductio
 from comparateur.modele import Produit
 
 ATTENTE_DEFAUT = float(os.environ.get("COMPARATEUR_ATTENTE", "4"))
+DUREE_CACHE_QUOTA = float(os.environ.get("COMPARATEUR_CACHE_HEURES_QUOTA", "72")) * 3600
 # Temps max laissé à la lecture des fiches boutique pour les photos manquantes (le reste continue en
 # arrière-plan et sert à la requête suivante). Voir docs/images.md.
 BUDGET_PHOTOS = float(os.environ.get("COMPARATEUR_BUDGET_PHOTOS", "1.5"))
@@ -77,6 +78,15 @@ def _appeler(src, requete: str, limite: int):
             _en_vol.pop((src.nom, requete), None)
 
 
+def _verifications() -> list[str]:
+    """Boutiques qui attendent que l'utilisateur valide une vérification dans la fenêtre du navigateur."""
+    try:
+        from comparateur import navigateur
+        return navigateur.verifications_en_cours()
+    except Exception:
+        return []
+
+
 def _lancer(src, requete, limite):
     with _verrou:
         f = _en_vol.get((src.nom, requete))
@@ -98,7 +108,8 @@ def rechercher(requete: str, tri: str = "score", limite_par_source: int = 20,
     etats, bruts, futurs = [], [], {}
     for src in sources_du_marche(marche, filtre_sources):
         q_src = traduction.vers_chinois(requete_n) if src.langue == "zh" else requete_n
-        en_cache = cache.lire(src.nom, q_src)
+        # sources à quota : une recherche déjà faite reste servie 72 h (économise les crédits gratuits)
+        en_cache = cache.lire(src.nom, q_src, duree_s=DUREE_CACHE_QUOTA if src.cout == "quota_gratuit" else None)
         if en_cache is not None:
             etats.append({"source": src.nom, "ok": True, "nb": len(en_cache), "cache": True})
             bruts.extend(en_cache)
@@ -145,6 +156,7 @@ def rechercher(requete: str, tri: str = "score", limite_par_source: int = 20,
         "marche": marche,
         "devise": devise,
         "en_cours": en_cours,
+        "verifications": _verifications(),
         "sources": sorted(etats, key=lambda e: e["source"]),
         "libelles": {s.nom: s.libelle for s in toutes},
         "inactives": [{"source": s.nom, "libelle": s.libelle, "manque": s.manquantes(),

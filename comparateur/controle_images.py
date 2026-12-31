@@ -61,6 +61,10 @@ DOMAINES_SOURCE: dict[str, tuple] = {
     "shopify": ("cdn.shopify.com",),                   # + domaine de la boutique (règle domaine)
     "woocommerce": (),                                 # domaine de la boutique + Jetpack i0.wp.com
     # Agrégateurs Google Shopping : vignette Google de CETTE offre (ou sa copie SerpApi).
+    # sources « pool » : boutique elle-même, ou vignettes Google Shopping de cette offre (repli)
+    "shein_pool": ("ltwebstatic.com", "shein.com", "encrypted-tbn0.gstatic.com", "encrypted-tbn1.gstatic.com", "encrypted-tbn2.gstatic.com", "encrypted-tbn3.gstatic.com", "serpapi.com"),
+    "alibaba_pool": ("alicdn.com", "alibaba.com", "encrypted-tbn0.gstatic.com", "encrypted-tbn1.gstatic.com", "encrypted-tbn2.gstatic.com", "encrypted-tbn3.gstatic.com", "serpapi.com"),
+    "google_pool": ("encrypted-tbn0.gstatic.com", "encrypted-tbn1.gstatic.com", "encrypted-tbn2.gstatic.com", "encrypted-tbn3.gstatic.com", "serpapi.com"),
     "google_shopping": ("encrypted-tbn0.gstatic.com", "encrypted-tbn1.gstatic.com",
                         "encrypted-tbn2.gstatic.com", "encrypted-tbn3.gstatic.com", "serpapi.com"),
     "produits_temps_reel": ("encrypted-tbn0.gstatic.com", "encrypted-tbn1.gstatic.com",
@@ -84,6 +88,12 @@ CDN_MARCHAND: dict[str, tuple] = {
     "cdiscount.com": ("cdscdn.com",), "fnac.com": ("fnac-static.com",),
     "zalando.fr": ("ztat.net",), "decathlon.fr": ("mediadecathlon.com",),
 }
+try:  # CDN d'images des plateformes françaises (comparateur/catalogue_plateformes.json)
+    from comparateur import plateformes as _plateformes
+    for _dom, _cdn in _plateformes.cdn_marchands().items():
+        CDN_MARCHAND[_dom] = tuple(dict.fromkeys(CDN_MARCHAND.get(_dom, ()) + tuple(_cdn)))
+except Exception:  # pragma: no cover
+    pass
 
 # Sources dont la photo est par nature celle d'un agrégateur : la règle « même domaine que le lien »
 # ne vaut pas pour les hôtes ci-dessous (moteurs, redirections publicitaires).
@@ -322,7 +332,7 @@ def provenance(p, url: str) -> str | None:
     if _wpcom_de_la_boutique(u, boutique):
         return "CDN WordPress de la boutique (i0.wp.com)"
     nom = _alnum(str((p.extra or {}).get("boutique") or ""))
-    if len(nom) >= 4 and nom not in _NOMS_VAGUES and src not in ("google_shopping", "produits_temps_reel") \
+    if len(nom) >= 4 and nom not in _NOMS_VAGUES and src not in ("google_shopping", "produits_temps_reel", "google_pool") \
             and nom in dom_img.replace("-", "").replace(".", ""):
         return f"nom de la boutique dans l'hôte de l'image ({nom})"
     return None

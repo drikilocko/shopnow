@@ -1,0 +1,23 @@
+.retour { color: inherit; text-decoration: none; }
+.outils { display: flex; gap: 8px; flex-wrap: wrap; }
+#filtre { flex: 1 1 280px; padding: 10px 12px; font-size: 15px; border: 1px solid #c9ced8; border-radius: 8px; }
+#resume { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+#plateformes { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.plat { background: #fff; border: 1px solid #e3e6eb; border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+.plat.connectee { border-left: 4px solid #1b6b3a; }
+.plat.partielle { border-left: 4px solid #1f5eff; }
+.plat.a_brancher { border-left: 4px solid #d08a00; }
+.plat.aucun_acces { border-left: 4px solid #b9bfca; opacity: .85; }
+.plat .ligne { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.plat h3 { margin: 0; font-size: 16px; }
+.plat .dom { color: #5b6475; font-size: 12px; }
+.plat .cats { color: #5b6475; font-size: 12px; margin: 2px 0 6px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; background: #e9edf3; }
+.badge.connectee { background: #e3f5e9; color: #1b6b3a; }
+.badge.partielle { background: #e6edff; color: #1f4fd1; }
+.badge.a_brancher { background: #fff4dc; color: #8a5a00; }
+.badge.aucun_acces { background: #f0f2f5; color: #5b6475; }
+.plat .det { margin: 4px 0; }
+.plat .res a { margin-right: 8px; }
+.plat details { margin-top: 6px; color: #3a4252; }
+.plat details p { margin: 6px 0 0; }

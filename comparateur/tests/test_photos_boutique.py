@@ -3,6 +3,7 @@ import tempfile
 import threading
 import time
 import unittest
+from concurrent.futures import wait
 from pathlib import Path
 from unittest import mock
 
@@ -42,10 +43,22 @@ class FauxWeb:
         return statut, url, "text/html; charset=utf-8", corps
 
 
+def _attendre_taches_de_fond(delai=10.0):
+    """Laisse finir les lectures de pages lancées en arrière-plan par un test précédent."""
+    with pb._verrou_vol:
+        futurs = list(pb._en_vol.values())
+    if futurs:
+        wait(futurs, timeout=delai)
+    with pb._verrou_vol:
+        pb._en_vol.clear()
+
+
 class Base(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
+        _attendre_taches_de_fond()
+        self.tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(self.tmp.cleanup)
+        self.addCleanup(_attendre_taches_de_fond)   # exécuté avant la suppression du dossier
         for cible, valeur in ((pb, "CHEMIN"),):
             p = mock.patch.object(cible, valeur, Path(self.tmp.name) / "photos.db")
             p.start()

@@ -1,0 +1,30 @@
+{
+  "shopping_results": [
+    {
+      "title": "Robe d'été fleurie SHEIN",
+      "product_link": "https://www.google.com/shopping/product/777?gl=fr",
+      "product_id": "777",
+      "scrapingdog_immersive_product_link": "https://api.scrapingdog.com/google_immersive_product?api_key=APIKEY&page_token=abc",
+      "source": "SHEIN",
+      "price": "12,99 €",
+      "extracted_price": 12.99,
+      "old_price": "19,99 €",
+      "old_price_extracted": 19.99,
+      "rating": 4.7,
+      "reviews": 412,
+      "extensions": ["-35 %"],
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:SDG1",
+      "position": 1
+    },
+    {
+      "title": "Robe d'été Kiabi",
+      "product_link": "https://www.google.com/shopping/product/888?gl=fr",
+      "product_id": "888",
+      "source": "Kiabi",
+      "price": "15,00 €",
+      "extracted_price": 15.0,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:SDG2",
+      "position": 2
+    }
+  ]
+}

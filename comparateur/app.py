@@ -22,9 +22,10 @@ def _charger_env():
 
 _charger_env()
 
-from comparateur import recherche, sources  # noqa: E402  (après le chargement du .env)
+from comparateur import production, recherche, sources  # noqa: E402  (après le chargement du .env)
 
 app = Flask(__name__, template_folder=str(ICI / "templates"), static_folder=str(ICI / "static"))
+production.installer(app)   # limites, débit par IP, en-têtes de sécurité, erreurs JSON, /sante
 
 try:   # proxy d'images /img (CDN qui refusent l'affichage depuis un autre site)
     from comparateur import images_proxy  # noqa: E402
@@ -33,8 +34,13 @@ except ImportError:
     pass
 
 # extension navigateur « compagnon » : reçoit les produits que l'utilisateur voit sur Amazon, SHEIN…
-from comparateur import collecte  # noqa: E402
-app.register_blueprint(collecte.bp)
+# Usage personnel local seulement : jamais en production (CGU des boutiques).
+if not production.production():
+    from comparateur import collecte  # noqa: E402
+    app.register_blueprint(collecte.bp)
+
+from comparateur import plateformes  # noqa: E402  (page /plateformes : état de chaque boutique)
+app.register_blueprint(plateformes.bp)
 
 
 @app.get("/")
@@ -86,19 +92,38 @@ def _flux_automatiques():
                 print("[flux] mise à jour impossible :", e)
             time.sleep(3600)  # revérifie toutes les heures ; ne retélécharge qu'après 24 h
 
+    # Un seul processus rafraîchit les flux (verrou de fichier dans le dossier de données) : sûr avec
+    # plusieurs processus waitress / instances partageant le même disque.
+    if not production.verrou_exclusif("flux-auto"):
+        return False
     threading.Thread(target=boucle, name="flux-auto", daemon=True).start()
+    return True
+
+
+def demarrer() -> None:
+    """Services de démarrage, communs à `python -m comparateur` et au serveur WSGI (wsgi.py)."""
+    production.configurer_journal()
+    production.valider_config()          # refuse de démarrer en production sans COMPARATEUR_SECRET
+    if not production.production():
+        try:  # navigateur local (Amazon, SHEIN, Alibaba) démarré en fond : 1re recherche plus rapide
+            from comparateur import navigateur
+            navigateur.prechauffer()
+        except Exception as e:
+            print("Navigateur local indisponible :", e)
+    _flux_automatiques()
 
 
 def main():
-    port = int(os.environ.get("COMPARATEUR_PORT", "5050"))
+    port = int(os.environ.get("PORT") or os.environ.get("COMPARATEUR_PORT", "5050"))
+    hote = os.environ.get("COMPARATEUR_HOTE", "0.0.0.0" if production.production() else "127.0.0.1")
+    demarrer()
+    if production.production():   # serveur de production (waitress), jamais le serveur de dév Flask
+        from waitress import serve
+        print(f"Comparateur (production) : http://{hote}:{port}")
+        serve(app, host=hote, port=port, threads=int(os.environ.get("COMPARATEUR_FILS", "16")))
+        return
     print(f"Comparateur : http://127.0.0.1:{port}")
-    try:  # navigateur local (Amazon, SHEIN, Alibaba) démarré en fond : 1re recherche plus rapide
-        from comparateur import navigateur
-        navigateur.prechauffer()
-    except Exception as e:
-        print("Navigateur local indisponible :", e)
-    _flux_automatiques()
-    app.run(host="127.0.0.1", port=port, debug=False, threaded=True)
+    app.run(host=hote, port=port, debug=False, threaded=True)
 
 
 if __name__ == "__main__":

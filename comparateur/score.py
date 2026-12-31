@@ -78,6 +78,7 @@ ACCESSOIRES = {
     "protector", "film", "verre", "trempe", "tempered", "cable", "cordon", "chargeur",
     "charger", "adaptateur", "adapter", "support", "stand", "holder", "sticker", "autocollant",
     "skin", "strap", "embout", "eartip", "remplacement", "replacement", "piece", "spare",
+    "couvercle", "capuchon", "accessoire", "foret", "meche",
 }
 _LIENS = {"pour", "for", "compatible", "fit", "fits"}
 MOTS_GROS = {"gros", "grossiste", "wholesale", "bulk", "lot", "lots", "moq", "carton"}
@@ -188,6 +189,17 @@ def est_accessoire(requete: str, titre: str) -> bool:
     # « Coque pour iPhone » : l'accessoire est en tête ou précède « pour/for/compatible ».
     # « Écouteurs Bluetooth avec étui de charge » : l'accessoire n'est qu'un complément.
     jetons = [_singulier(m) for m in re.findall(r"[a-z0-9]+", _normal(titre))]
+    # « Couvercle anti-poussière pour perceuse » (recherche « perceuse ») : le produit cherché
+    # n'apparaît qu'après « pour / for / compatible » -> c'est un article fait POUR lui.
+    noyau = next((m for m in mots(requete) if not _est_numerique(m)), None)
+    if noyau:
+        pos_noyau = next((i for i, m in enumerate(jetons) if _correspond(noyau, {m})), None)
+        if pos_noyau and jetons[pos_noyau - 1] in _LIENS:
+            return True
+        # « 49 pièces Ensemble de forets … » : un mot d'accessoire avant le produit cherché (ou sans lui)
+        avant = jetons[:pos_noyau] if pos_noyau is not None else jetons
+        if any(m in ACCESSOIRES and m not in ("piece",) for m in avant):
+            return True
     pos_acc = next((i for i, m in enumerate(jetons) if m in ACCESSOIRES), None)
     if pos_acc is None:
         return False

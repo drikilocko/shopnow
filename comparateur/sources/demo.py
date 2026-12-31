@@ -15,6 +15,7 @@ class Demo(Source):
     nom = "demo"
     libelle = "Démo (données fictives)"
     demo = True
+    autorisee_en_production = False   # jamais de produits fictifs devant de vrais utilisateurs
 
     def rechercher(self, requete: str, limite: int = 20) -> list[Produit]:
         graine = int(hashlib.md5(requete.lower().encode()).hexdigest()[:8], 16)

@@ -17,10 +17,11 @@ note_vendeur, photo s.alicdn.com / sc04.alicdn.com. La note est celle du FOURNIS
 """
 from __future__ import annotations
 
+import html as html_mod
 import json
 import re
 import unicodedata
-from urllib.parse import quote
+from urllib.parse import quote, quote_plus
 
 from comparateur import navigateur
 from comparateur.modele import Produit
@@ -29,6 +30,9 @@ from comparateur.sources.base import Source, entier, nombre
 
 DOMAINE = "alibaba.com"
 URL_RECHERCHE = "https://french.alibaba.com/g/{slug}.html"
+# Page de recherche complète (toutes requêtes) : en secours quand la page /g/ n'existe pas ou est vide
+URL_RECHERCHE_LIBRE = "https://www.alibaba.com/trade/search?SearchText={q}"
+PRET_JS_LIBRE = "document.querySelectorAll('.fy26-product-card-wrapper, .searchx-product-e-title').length > 5"
 PRET_JS = "typeof window._PAGE_DATA_ !== 'undefined' && !!window._PAGE_DATA_"
 _SYMBOLES = (("€", "EUR"), ("US$", "USD"), ("$", "USD"), ("FCFA", "XOF"), ("CFA", "XOF"), ("£", "GBP"),
              ("¥", "CNY"))
@@ -161,15 +165,69 @@ def convertir_html(page: str) -> list[Produit]:
     return convertir_json(donnees_page(page) or {})
 
 
+def _texte(fragment: str) -> str:
+    t = re.sub(r"<[^>]+>", " ", fragment or "")
+    return re.sub(r"\s+", " ", html_mod.unescape(t)).strip()
+
+
+def _premier(motif: str, texte: str, groupe: int = 1) -> str | None:
+    m = re.search(motif, texte, re.S)
+    return m.group(groupe) if m else None
+
+
+def convertir_recherche_html(page: str) -> list[Produit]:
+    """HTML de la page de recherche www.alibaba.com/trade/search -> list[Produit]. Pur.
+    Les annonces payantes (is_ad / is_p4p) sont écartées."""
+    out, vus = [], set()
+    for carte in (page or "").split("fy26-product-card-wrapper")[1:]:
+        offre = html_mod.unescape(_premier(r'data-aplus-auto-offer="([^"]*)"', carte) or "")
+        if "is_ad=true" in offre or "is_p4p=true" in offre:
+            continue
+        lien = _premier(r'href="((?:https:)?//[a-z]+\.alibaba\.com/product-detail/[^"?]+)', carte)
+        if not lien:
+            continue
+        url = re.sub(r"^(?:https:)?//[a-z]+\.alibaba\.com/", "https://www.alibaba.com/", lien)
+        pid = _premier(r"productId=(\d+)", offre) or _premier(r"_(\d{6,})\.html", url)
+        titre = _texte(_premier(r'class="searchx-product-e-title"[^>]*>(.*?)</h2>', carte) or "")
+        texte_prix = _texte(_premier(r'searchx-product-price-price-main"[^>]*>(.*?)</div>', carte) or "")
+        bas, haut = fourchette(texte_prix)
+        if not pid or not titre or not bas or pid in vus:
+            continue
+        vus.add(pid)
+        image = _premier(r'<img src="([^"]+)" class="searchx-product-e-slider__img', carte)
+        moq_texte = _texte(_premier(r'class="searchx-moq"[^>]*>(.*?)</div>', carte) or "")
+        vendeur = _texte(_premier(r'class="searchx-product-e-company"[^>]*>(.*?)</a>', carte) or "") or None
+        note = nombre(_premier(r'searchx-review-score">([\d.,]+)<', carte))
+        nb = entier(_premier(r"searchx-review-score\">[\d.,]+</span>/5\.0</span><span>\((\d[\d\s.,]*)\)", carte))
+        annees = entier(_premier(r'searchx-product-e-supplier__year"[^>]*><span>(\d+)', carte))
+        verifie = "searchx-product-e-certification" in carte
+        signaux = {"rating": note, "reviews": nb, "years_on_platform": annees}
+        if verifie:
+            signaux["is_verified"] = True
+        extra = {"domaine": DOMAINE, "lu_par": "navigateur", "page": "recherche",
+                 "note_de": "fournisseur" if note is not None else None, "prix_texte": texte_prix,
+                 "moq_texte": moq_texte or None, "annees_fournisseur": annees, "verifie": verifie}
+        if haut:
+            extra["prix_min"], extra["prix_max"] = bas, haut
+        out.append(Produit(
+            source="alibaba_nav", id=pid, titre=titre, prix=bas, devise=_devise(texte_prix), url=url,
+            image=_https(image), frais_livraison=None,
+            note=note if note and 0 < note <= 5 else None, nb_avis=nb, vendeur=vendeur,
+            note_vendeur=note_fournisseur(signaux), quantite_min=entier(moq_texte) or 1, extra=extra,
+        ))
+    return out
+
+
 class AlibabaNav(Source):
     nom = "alibaba_nav"
+    autorisee_en_production = False   # navigateur local : usage personnel seulement
     libelle = "Alibaba.com"
     variables_env = ()   # active par défaut ; NAVIGATEUR_SOURCES restreint / coupe
     inscription = ""
     cout = "gratuit"
     marches = ("fr",)
     langue = "fr"
-    delai = 20
+    delai = 45
 
     def disponible(self) -> bool:
         return navigateur.source_active(self.nom)
@@ -184,5 +242,12 @@ class AlibabaNav(Source):
             return []
         if not navigateur.autorisee(self.nom):   # alimentée par l'extension seulement
             return navigateur.fusionner_cache(self.nom, requete, [])
-        res = navigateur.charger("alibaba", URL_RECHERCHE.format(slug=s), PRET_JS, attente_s=8)
-        return navigateur.fusionner_cache(self.nom, requete, convertir_html(res["html"])[:limite])
+        url = URL_RECHERCHE.format(slug=s)
+        res = navigateur.charger("alibaba", url, PRET_JS, attente_s=8)
+        produits = convertir_html(res["html"])
+        if not produits:
+            # pas de page /g/ pour ces mots (ou page vide) : la vraie page de recherche d'Alibaba
+            res = navigateur.charger("alibaba", URL_RECHERCHE_LIBRE.format(q=quote_plus(requete)),
+                                     PRET_JS_LIBRE, attente_s=12)
+            produits = convertir_recherche_html(res["html"])
+        return navigateur.fusionner_cache(self.nom, requete, produits[:limite])

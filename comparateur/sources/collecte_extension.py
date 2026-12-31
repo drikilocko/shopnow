@@ -35,6 +35,7 @@ def _actif(source: str) -> bool:
 
 class _Collecte(Source):
     cout = "gratuit"
+    autorisee_en_production = False   # extension de collecte : usage personnel local seulement
     inscription = "comparateur/extension/README.md"
     delai = 1
     marches = ("fr",)

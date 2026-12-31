@@ -1,0 +1,51 @@
+[
+  {
+    "title": "TWS Wireless Earbuds Bluetooth 5.3 ENC",
+    "productUrl": "https://www.alibaba.com/product-detail/TWS-Wireless-Earbuds_1601234567890.html",
+    "productId": "1601234567890",
+    "price": "$3.20 - $4.50",
+    "priceMin": "$3.20",
+    "priceMinValue": 3.2,
+    "priceMaxValue": 4.5,
+    "minOrder": "10 pieces",
+    "minOrderQuantity": 10,
+    "unit": "pieces",
+    "quantityPrices": [
+      {"minQuantity": 10, "maxQuantity": 499, "price": 4.5},
+      {"minQuantity": 500, "maxQuantity": 1999, "price": 3.8},
+      {"minQuantity": 2000, "price": 3.2}
+    ],
+    "supplierName": "Shenzhen Soundwave Technology Co., Ltd.",
+    "supplierCountry": "China",
+    "supplierCountryCode": "CN",
+    "supplierYears": 8,
+    "goldSupplier": true,
+    "verifiedSupplierPro": false,
+    "tradeAssurance": true,
+    "reviewScore": 4.7,
+    "productReviewScore": 4.8,
+    "reviewCount": 312,
+    "responseRate": "98.5%",
+    "mainImage": "https://s.alicdn.com/@sc04/kf/Hab12cd34ef5678.jpg",
+    "images": ["https://s.alicdn.com/@sc04/kf/Hab12cd34ef5678.jpg"],
+    "category": "Earphones & Headphones",
+    "isAd": false,
+    "searchTerm": "wireless earbuds",
+    "page": 1
+  },
+  {
+    "title": "Mini Sport Earphone Ready to Ship",
+    "productUrl": "//www.alibaba.com/product-detail/Mini-Sport-Earphone_1600987654321.html",
+    "productId": "1600987654321",
+    "price": "$1.85",
+    "priceMinValue": 1.85,
+    "minOrderQuantity": 2,
+    "supplierName": "Dongguan Audio Co., Ltd.",
+    "mainImage": "https://s.alicdn.com/@sc04/kf/H99887766.jpg",
+    "page": 1
+  },
+  {
+    "title": "Item sans prix",
+    "productId": "1"
+  }
+]

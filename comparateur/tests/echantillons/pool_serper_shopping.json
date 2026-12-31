@@ -1,0 +1,58 @@
+{
+  "searchParameters": {"q": "robe longue SHEIN", "gl": "fr", "hl": "fr", "type": "shopping", "num": 20, "engine": "google"},
+  "shopping": [
+    {
+      "title": "SHEIN Robe longue fleurie à col en V",
+      "source": "SHEIN",
+      "link": "https://www.google.com/shopping/product/1234567890123456789?gl=fr",
+      "price": "14,99 €",
+      "delivery": "Livraison gratuite dès 29 €",
+      "imageUrl": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:SER1",
+      "rating": 4.6,
+      "ratingCount": 1280,
+      "offers": "3",
+      "productId": "1234567890123456789",
+      "position": 1
+    },
+    {
+      "title": "Robe longue bohème femme été",
+      "source": "Temu",
+      "link": "https://www.temu.com/fr/robe-longue-boheme-g-601099512345678.html",
+      "price": "9,48 €",
+      "delivery": "Livraison gratuite",
+      "imageUrl": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:SER2",
+      "rating": 4.4,
+      "ratingCount": 532,
+      "productId": "9876543210987654321",
+      "position": 2
+    },
+    {
+      "title": "Robe longue satinée noire",
+      "source": "Cdiscount",
+      "link": "https://www.cdiscount.com/pret-a-porter/robe-longue-satinee/f-11301-aaa.html",
+      "price": "24,90 €",
+      "delivery": "+4,99 € de frais de livraison",
+      "imageUrl": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:SER3",
+      "productId": "5555555555555555555",
+      "position": 3
+    },
+    {
+      "title": "SHEIN Robe longue plissée unie",
+      "source": "SHEIN",
+      "link": "https://fr.shein.com/Plain-Pleated-Maxi-Dress-p-40011999.html",
+      "price": "17,49 €",
+      "imageUrl": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:SER4",
+      "rating": 4.8,
+      "ratingCount": 96,
+      "productId": "4444444444444444444",
+      "position": 4
+    },
+    {
+      "title": "Offre sans prix",
+      "source": "Fnac.com",
+      "link": "https://www.fnac.com/x",
+      "position": 5
+    }
+  ],
+  "credits": 1
+}

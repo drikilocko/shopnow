@@ -52,6 +52,11 @@ Les recherches en français sont traduites en chinois pour Taobao, JD et Pinduod
 traducteur en ligne gratuit en option : `COMPARATEUR_TRADUCTION_EN_LIGNE=1`). Les prix chinois
 s'entendent livrés en Chine : pour la France, il faut un transitaire (non inclus).
 
+## Mise en ligne
+`COMPARATEUR_MODE=production COMPARATEUR_SECRET=... waitress-serve --listen=0.0.0.0:$PORT comparateur.wsgi:app`
+— sources navigateur/extension et démo coupées, en-têtes de sécurité, limitation de débit, `/sante`.
+Déploiement gratuit (Render, Fly.io, Koyeb) et check-list légale : [docs/production.md](docs/production.md).
+
 ## Tests
 ```bash
 python -m unittest discover -s comparateur/tests -t .

@@ -1,0 +1,38 @@
+# Fly.io — copier à la racine du dépôt sous le nom fly.toml, puis :
+#   fly launch --no-deploy --copy-config   (choisir un nom d'app unique)
+#   fly secrets set COMPARATEUR_SECRET=$(python -c "import secrets;print(secrets.token_hex(32))")
+#   fly deploy
+# Voir comparateur/docs/production.md.
+app = "comparateur"
+primary_region = "cdg"
+
+[build]
+  dockerfile = "comparateur/deploiement/Dockerfile"
+
+[env]
+  COMPARATEUR_MODE = "production"
+  COMPARATEUR_DONNEES = "/data"
+  PORT = "8080"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"     # s'arrête sans trafic (économise l'offre gratuite)
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "20s"
+    interval = "60s"
+    method = "GET"
+    path = "/sante"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+
+# Disque persistant optionnel (cache, flux) : fly volumes create donnees --size 1 --region cdg
+# [mounts]
+#   source = "donnees"
+#   destination = "/data"

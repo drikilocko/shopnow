@@ -15,6 +15,13 @@ from comparateur.sources.base import Source
 def convertir(ligne: dict) -> Produit:
     boutique = ligne.get("boutique") or "Boutique"
     extra = {"boutique": boutique, "reseau": ligne.get("reseau")}
+    try:  # domaine du marchand (les liens Awin awin1.com ne le contiennent pas) : sert au contrôle photo
+        from comparateur import plateformes
+        domaine = plateformes.domaine_pour(boutique, ligne.get("url"))
+        if domaine:
+            extra["domaine"] = domaine
+    except Exception:
+        pass
     for k in ("marque", "categorie", "ean"):
         if ligne.get(k):
             extra[k] = ligne[k]

@@ -14,7 +14,7 @@ async function lancer(ev) {
   $("#etat").textContent = "Recherche…";
   // 1er appel court : on affiche ce qui est prêt ; puis on complète tant que des sources travaillent
   let attente = 2.5;
-  for (let tour = 0; tour < 30 && id === recherche; tour++) {
+  for (let tour = 0; tour < 70 && id === recherche; tour++) {
     let d;
     try {
       const r = await fetch(`/api/recherche?q=${encodeURIComponent(q)}&tri=${tri}&marche=${marche}&attente=${attente}`);
@@ -27,8 +27,19 @@ async function lancer(ev) {
   }
 }
 
+const NOMS_VERIF = { shein: "SHEIN", alibaba: "Alibaba", amazon: "Amazon" };
+function bandeauVerif(d) {
+  let b = $("#verif");
+  if (!b) { b = document.createElement("div"); b.id = "verif"; b.className = "verif"; $("#etat").after(b); }
+  const v = d.verifications || [];
+  b.hidden = !v.length;
+  b.textContent = v.length ? `${v.map((m) => NOMS_VERIF[m] || m).join(" et ")} demande une vérification : `
+    + "une fenêtre Chrome vient de s'ouvrir, coche la case ou fais le puzzle. Les produits arrivent ensuite tout seuls." : "";
+}
+
 function afficher(d, tri) {
   devise = d.devise;
+  bandeauVerif(d);
   afficherEtat(d);
   $("#choix").innerHTML = ""; $("#liste").innerHTML = "";
   if (!d.produits.length) {

@@ -17,6 +17,9 @@ class Source:
     variables_env: tuple = () # clés nécessaires ; la source est inactive tant qu'il en manque une
     inscription: str = ""     # URL où obtenir les clés
     demo: bool = False
+    # False : jamais utilisée en mode production (COMPARATEUR_MODE=production) — navigateur local,
+    # extension de collecte (CGU des boutiques : usage personnel local seulement), démo fictive.
+    autorisee_en_production: bool = True
     delai: int = 15           # secondes que la recherche accepte d'attendre cette source
     # Coût : "gratuit" (API officielle / affiliation gratuite), "quota_gratuit" (gratuit jusqu'à
     # quota_mensuel appels par mois, ensuite payant : la recherche s'arrête avant), "payant" (jamais

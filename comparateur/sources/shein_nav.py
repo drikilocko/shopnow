@@ -140,6 +140,7 @@ def convertir_html(page: str) -> list[Produit]:
 
 class SheinNav(Source):
     nom = "shein_nav"
+    autorisee_en_production = False   # navigateur local : usage personnel seulement
     libelle = "SHEIN"
     variables_env = ()   # active par défaut ; NAVIGATEUR_SOURCES restreint / coupe
     inscription = ""

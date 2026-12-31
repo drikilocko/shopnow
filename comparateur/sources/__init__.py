@@ -15,6 +15,14 @@ erreurs_chargement: dict[str, str] = {}
 
 
 def toutes() -> list[Source]:
+    """Toutes les sources chargées ; en mode production, sans celles qui y sont interdites."""
+    from comparateur.production import production
+    if production():
+        return [s for s in _toutes() if s.autorisee_en_production]
+    return _toutes()
+
+
+def _toutes() -> list[Source]:
     global _cache
     if _cache is None:
         _cache = []
@@ -34,6 +42,9 @@ def toutes() -> list[Source]:
 
 def actives(inclure_demo: bool) -> list[Source]:
     reelles = [s for s in toutes() if not s.demo and s.disponible()]
+    # une source « pool » (plusieurs fournisseurs gratuits) remplace l'ancienne source à fournisseur unique
+    remplacees = {n for s in reelles for n in getattr(s, "remplace", ())}
+    reelles = [s for s in reelles if s.nom not in remplacees]
     if inclure_demo or not reelles:
         return reelles + [s for s in toutes() if s.demo]
     return reelles

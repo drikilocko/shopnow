@@ -13,7 +13,7 @@ la recherche se fait ensuite en local, en quelques millisecondes, sans quota.
     python -m comparateur.flux stats
 
 Variables d'environnement :
-    FLUX_DB    chemin de la base (défaut : comparateur/donnees/flux.db)
+    FLUX_DB    chemin de la base (défaut : $COMPARATEUR_DONNEES/flux.db, sinon comparateur/donnees/flux.db)
     FLUX_URLS  URL de flux séparées par des virgules (sinon comparateur/flux_urls.txt, une par ligne)
 
 Mémoire bornée : le fichier est lu en flux (téléchargé d'abord sur disque, jamais en RAM),
@@ -50,7 +50,7 @@ csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 
 def chemin_db() -> Path:
-    return Path(os.environ.get("FLUX_DB") or ICI / "donnees" / "flux.db")
+    return Path(os.environ.get("FLUX_DB") or Path(os.environ.get("COMPARATEUR_DONNEES") or ICI / "donnees") / "flux.db")
 
 
 # --------------------------------------------------------------------------- correspondances

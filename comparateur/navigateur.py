@@ -59,8 +59,28 @@ class NavigateurIndisponible(Exception):
     """Playwright / Chromium absent, ou profil déjà utilisé par un autre programme."""
 
 
+def mode() -> str:
+    """auto (défaut) : vrai Chrome/Edge réduit dans la barre des tâches, qui revient au premier plan
+    quand une boutique demande une vérification ; invisible : sans fenêtre ; visible : fenêtre ouverte."""
+    if os.environ.get("NAVIGATEUR_VISIBLE", "").strip().lower() in ("1", "true", "oui", "yes"):
+        return "visible"
+    m = os.environ.get("NAVIGATEUR_MODE", "auto").strip().lower()
+    return m if m in ("auto", "invisible", "visible") else "auto"
+
+
 def visible() -> bool:
-    return os.environ.get("NAVIGATEUR_VISIBLE", "").strip().lower() in ("1", "true", "oui", "yes")
+    """Une fenêtre existe-t-elle, où l'utilisateur peut valider lui-même une vérification ?"""
+    return mode() != "invisible"
+
+
+# Vérifications qui attendent l'utilisateur en ce moment : {magasin: heure de début}
+_verifs: dict[str, float] = {}
+_verrou_verifs = threading.Lock()
+
+
+def verifications_en_cours() -> list[str]:
+    with _verrou_verifs:
+        return sorted(_verifs)
 
 
 _COUPE = {"aucune", "aucun", "none", "0", "non", "off"}
@@ -214,6 +234,7 @@ class _Moteur:
         self._erreur: Exception | None = None
         self._pret = threading.Event()
         self.visible = False
+        self.canal: str | None = None
         self.lancements = 0
         self.ms_lancement: int | None = None
 
@@ -221,6 +242,9 @@ class _Moteur:
         return self._contexte is not None and bool(self._fil and self._fil.is_alive())
 
     def _demarrer(self, attendre: float = 60) -> None:
+        from comparateur.production import production
+        if production():
+            raise NavigateurIndisponible("navigateur local désactivé en mode production")
         with self._verrou:
             if not (self._fil and self._fil.is_alive()):
                 self._pret.clear()
@@ -251,10 +275,24 @@ class _Moteur:
             self._pw = await async_playwright().start()
             DOSSIER_PROFIL.mkdir(parents=True, exist_ok=True)
             self.visible = visible()
+            m = mode()
+            options = dict(headless=not self.visible, locale="fr-FR", viewport={"width": 1366, "height": 900})
+            if m == "auto":
+                options["args"] = ["--start-minimized"]
+            # Le Chrome (ou Edge) installé d'abord : c'est un navigateur ordinaire ; sinon Chromium.
+            canaux = [c for c in (os.environ.get("NAVIGATEUR_CANAL"), "chrome", "msedge") if c] + [None]
+            derniere = None
+            for canal in dict.fromkeys(canaux):
+                try:
+                    self._contexte = await self._pw.chromium.launch_persistent_context(
+                        str(DOSSIER_PROFIL), **({"channel": canal} if canal else {}), **options)
+                    self.canal = canal or "chromium"
+                    break
+                except Exception as e:
+                    derniere = e
             try:
-                self._contexte = await self._pw.chromium.launch_persistent_context(
-                    str(DOSSIER_PROFIL), headless=not self.visible, locale="fr-FR",
-                    viewport={"width": 1366, "height": 900})
+                if self._contexte is None:
+                    raise derniere or RuntimeError("aucun navigateur")
             except Exception as e:
                 raise NavigateurIndisponible(
                     f"Chromium ne démarre pas ({type(e).__name__}: {str(e)[:200]}). Profil déjà ouvert "
@@ -308,7 +346,8 @@ atexit.register(moteur.fermer)
 def prechauffer() -> threading.Thread | None:
     """Lance Chromium en arrière-plan (sans bloquer) pour que la première recherche soit rapide.
     À appeler au démarrage de l'app. Ne fait rien si aucune source *_nav n'est autorisée."""
-    if not any(autorisee(n) for n in ("amazon_nav", "shein_nav", "alibaba_nav")):
+    from comparateur.production import production
+    if production() or not any(autorisee(n) for n in ("amazon_nav", "shein_nav", "alibaba_nav")):
         return None
 
     def _go():
@@ -320,6 +359,22 @@ def prechauffer() -> threading.Thread | None:
     t = threading.Thread(target=_go, name="navigateur-prechauffage", daemon=True)
     t.start()
     return t
+
+
+async def _fenetre(page, etat: str) -> None:
+    """Met la fenêtre du navigateur au premier plan ("normal") ou la réduit ("minimized")."""
+    try:
+        s = await page.context.new_cdp_session(page)
+        w = await s.send("Browser.getWindowForTarget")
+        await s.send("Browser.setWindowBounds", {"windowId": w["windowId"], "bounds": {"windowState": etat}})
+        await s.detach()
+    except Exception:
+        pass
+    if etat == "normal":
+        try:
+            await page.bring_to_front()
+        except Exception:
+            pass
 
 
 async def _contenu(page) -> tuple[str, str]:
@@ -357,10 +412,9 @@ async def _lire(contexte, magasin: str, url: str, pret_js: str, attente_ms: int,
                     # Mode visible : l'utilisateur valide lui-même dans la fenêtre ; on attend.
                     if fin_attente_utilisateur is None:
                         fin_attente_utilisateur = time.time() + ATTENTE_VERIF_VISIBLE
-                        try:
-                            await page.bring_to_front()
-                        except Exception:
-                            pass
+                        with _verrou_verifs:
+                            _verifs[magasin] = time.time()
+                        await _fenetre(page, "normal")
                     if time.time() < fin_attente_utilisateur:
                         await page.wait_for_timeout(1000)
                         continue
@@ -368,6 +422,10 @@ async def _lire(contexte, magasin: str, url: str, pret_js: str, attente_ms: int,
             if fin_attente_utilisateur is not None:
                 # Vérification validée par l'utilisateur : on recharge une fois la page demandée
                 fin_attente_utilisateur = None
+                with _verrou_verifs:
+                    _verifs.pop(magasin, None)
+                if mode() == "auto":
+                    await _fenetre(page, "minimized")
                 limite = time.time() + attente_ms / 1000
                 try:
                     await page.goto(url, wait_until="domcontentloaded", timeout=DELAI_PAGE_MS)
@@ -388,6 +446,8 @@ async def _lire(contexte, magasin: str, url: str, pret_js: str, attente_ms: int,
         return {"html": html, "url": page.url, "titre": titre, "ms": int((time.time() - t0) * 1000),
                 "cookies_refuses": refuse}
     finally:
+        with _verrou_verifs:
+            _verifs.pop(magasin, None)
         try:
             await page.close()
         except Exception:

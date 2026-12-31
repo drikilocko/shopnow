@@ -1,0 +1,8 @@
+# Copier à la racine du dépôt (à côté du contexte de build) si besoin
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*
+comparateur/donnees
+comparateur/flux_urls.txt
+.git

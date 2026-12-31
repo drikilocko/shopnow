@@ -1,0 +1,33 @@
+# Render — service web gratuit (Blueprint). Copier à la racine du dépôt sous le nom render.yaml,
+# puis Render > New > Blueprint. Voir comparateur/docs/production.md.
+# Offre gratuite : l'instance s'endort après 15 min sans visite (réveil ~30-60 s), disque éphémère.
+services:
+  - type: web
+    name: comparateur
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r comparateur/requirements-prod.txt
+    startCommand: waitress-serve --listen=0.0.0.0:$PORT --threads=16 comparateur.wsgi:app
+    healthCheckPath: /sante
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.1"
+      - key: COMPARATEUR_MODE
+        value: production
+      - key: COMPARATEUR_SECRET
+        generateValue: true
+      - key: COMPARATEUR_DONNEES
+        value: /tmp/comparateur        # éphémère sur l'offre gratuite (cache recréé au réveil)
+      - key: COMPARATEUR_LOG_NIVEAU
+        value: INFO
+      # Clés des boutiques : à saisir dans le tableau de bord (Environment), jamais dans ce fichier
+      - key: EBAY_CLIENT_ID
+        sync: false
+      - key: EBAY_CLIENT_SECRET
+        sync: false
+      - key: FLUX_URLS
+        sync: false
+      - key: SERPAPI_KEY
+        sync: false

@@ -60,7 +60,8 @@ MAX_PAR_APPEL = 24          # URL lancées au plus par appel de completer() (le 
 SOURCE = "page boutique"
 ROBOTS_BLOQUE = (401, 403, 429)
 
-CHEMIN = Path(os.environ.get("PHOTOS_DB", Path(__file__).parent / "donnees" / "photos.db"))
+CHEMIN = Path(os.environ.get("PHOTOS_DB") or
+               Path(os.environ.get("COMPARATEUR_DONNEES") or Path(__file__).parent / "donnees") / "photos.db")
 
 
 class Refus(Exception):

@@ -203,6 +203,7 @@ def convertir_html(page: str, garder_sponsorises: bool | None = None) -> list[Pr
 
 class AmazonNav(Source):
     nom = "amazon_nav"
+    autorisee_en_production = False   # navigateur local : usage personnel seulement
     libelle = "Amazon.fr"
     variables_env = ()   # active par défaut ; NAVIGATEUR_SOURCES restreint / coupe
     inscription = ""

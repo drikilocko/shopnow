@@ -13,11 +13,10 @@
     #compagnon code{background:#f3f3f3;padding:.1rem .35rem;border-radius:4px;user-select:all}
     #compagnon button{font-size:.85rem;padding:.25rem .6rem;cursor:pointer}
     #compagnon .journal{flex-basis:100%;color:#333}`;
-  document.head.append(style);
-
   const pied = document.createElement("footer");
   pied.id = "compagnon";
-  document.body.append(pied);
+  // Monté seulement si le serveur gère l'extension (route absente en mode production : rien n'est affiché).
+  const monter = () => { if (!pied.isConnected) { document.head.append(style); document.body.append(pied); } };
 
   function el(tag, texte, attrs = {}) {
     const e = document.createElement(tag);
@@ -100,7 +99,9 @@
   });
 
   fetch("/api/collecte/jeton", { cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : null)).then((d) => { jeton = d && d.jeton; rendre(); }).catch(rendre);
+    .then((r) => { if (r.status === 404) return undefined; monter(); return r.ok ? r.json() : null; })
+    .then((d) => { if (d === undefined) return; jeton = d && d.jeton; rendre(); })
+    .catch(() => { monter(); rendre(); });
   rendre();
   window.postMessage({ type: "comparateur-compagnon-question" }, ORIGINE);
 })();

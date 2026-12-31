@@ -1,0 +1,6 @@
+# Dépendances du serveur de production (sans Playwright : aucun navigateur en production).
+#   pip install -r comparateur/requirements-prod.txt
+flask>=3.0,<4
+requests>=2.31,<3
+waitress>=3.0,<4
+Pillow>=10.0
